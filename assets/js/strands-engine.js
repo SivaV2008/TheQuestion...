@@ -1,4 +1,4 @@
-/* ---- shared engine for the two thread-tracing boards ---- */
+/* ---- shared engine for the two traced boards ---- */
 (function (global) {
 
   function build(cfg) {
@@ -9,12 +9,12 @@
     var ALL = THEME.concat([SPAN]);
     var PATHS = cfg.paths;
 
-    var host = document.getElementById(cfg.mount);
+    var host = cfg.mount;
     host.innerHTML =
-      '<svg class="sv" id="sv" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>' +
-      '<div class="sgrid" id="sgrid"></div>';
-    var gridEl = document.getElementById('sgrid');
-    var sv = document.getElementById('sv');
+      '<svg class="sv" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>' +
+      '<div class="sgrid"></div>';
+    var gridEl = host.querySelector('.sgrid');
+    var sv = host.querySelector('.sv');
     gridEl.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
 
     var cells = [];
@@ -30,7 +30,7 @@
     }
     var at = function (r, c) { return cells[r * cols + c]; };
 
-    var path = [], down = false, found = {}, misses = 0, done = false;
+    var path = [], down = false, found = {}, misses = 0, done = false, live = null;
 
     function centerOf(el) {
       var b = el.getBoundingClientRect(), g = gridEl.getBoundingClientRect();
@@ -48,17 +48,16 @@
       p.setAttribute('class', cls);
       return p;
     }
-    var live = null;
     function drawLive() {
       if (live) { live.remove(); live = null; }
       if (path.length < 2) return;
       live = polyline(path.map(function (p) { return centerOf(at(p[0], p[1])); }), 'ln live', 3);
       sv.appendChild(live);
     }
-    function drawFound(word, cellPath, kind) {
-      var p = polyline(cellPath.map(function (q) { return centerOf(at(q[0], q[1])); }),
-                       'ln ' + kind, 3.4);
+    function drawFound(word, cellPath, kind, animate) {
+      var p = polyline(cellPath.map(function (q) { return centerOf(at(q[0], q[1])); }), 'ln ' + kind, 3.4);
       sv.appendChild(p);
+      if (animate === false) return;
       var len = p.getTotalLength ? p.getTotalLength() : 200;
       p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
       requestAnimationFrame(function () {
@@ -68,9 +67,10 @@
     }
 
     function word() { return path.map(function (p) { return letters[p[0]][p[1]]; }).join(''); }
+    function updateCur() { if (cfg.current) cfg.current.textContent = word(); }
 
     function add(el) {
-      if (!el || !el.classList.contains('scell') || el.classList.contains('locked')) return;
+      if (!el || !el.classList || !el.classList.contains('scell') || el.classList.contains('locked')) return;
       var r = +el.dataset.r, c = +el.dataset.c;
       if (path.length) {
         var last = path[path.length - 1];
@@ -88,19 +88,14 @@
       path.push([r, c]);
       el.classList.add('on');
       updateCur(); drawLive();
-      if (navigator.vibrate) { try { navigator.vibrate(7); } catch (e) {} }
+      App.buzz(7);
     }
 
-    function updateCur() {
-      var el = document.getElementById(cfg.current);
-      if (el) el.textContent = word();
-    }
     function clearPath() {
       path.forEach(function (p) { at(p[0], p[1]).classList.remove('on'); });
       path = []; if (live) { live.remove(); live = null; }
       updateCur();
     }
-
     function lock(cellPath, kind) {
       cellPath.forEach(function (q) {
         var el = at(q[0], q[1]);
@@ -108,7 +103,6 @@
         el.classList.add('locked', kind);
       });
     }
-
     function remaining() { return ALL.filter(function (w) { return !found[w]; }); }
 
     function accept(w) {
@@ -118,27 +112,25 @@
       drawFound(w, PATHS[w], kind);
       clearPath();
       if (cfg.onWord) cfg.onWord(w, kind, Object.keys(found).length, ALL.length);
-      if (navigator.vibrate) { try { navigator.vibrate(kind === 'span' ? [16, 60, 16, 60, 16] : [14, 50, 14]); } catch (e) {} }
+      App.buzz(kind === 'span' ? [16, 60, 16, 60, 16] : [14, 50, 14]);
       if (w === SPAN && cfg.onSpangram) { done = true; cfg.onSpangram(); return; }
       if (remaining().length === 0 && cfg.onDone) { done = true; cfg.onDone(); }
     }
 
     function end() {
-      if (done) { clearPath(); return; }
-      if (!path.length) { clearPath(); return; }
+      if (done || !path.length) { clearPath(); return; }
       var w = word(), rev = w.split('').reverse().join('');
       var hit = null;
       if (ALL.indexOf(w) !== -1 && !found[w]) hit = w;
       else if (ALL.indexOf(rev) !== -1 && !found[rev]) hit = rev;
 
       if (hit) { accept(hit); return; }
-
       if (found[w] || found[rev]) { if (cfg.onMsg) cfg.onMsg('Already found.'); clearPath(); return; }
 
       if (w.length >= 3) {
         misses++;
-        path.forEach(function (p) { at(p[0], p[1]).classList.add('miss'); });
         var snap = path.slice();
+        snap.forEach(function (p) { at(p[0], p[1]).classList.add('miss'); });
         setTimeout(function () {
           snap.forEach(function (p) { at(p[0], p[1]).classList.remove('miss'); });
         }, 420);
@@ -154,15 +146,11 @@
       return document.elementFromPoint(t.clientX, t.clientY);
     }
 
-    /* one gesture handler for both ways of playing: drag across letters, or
-       tap them one at a time. A gesture that never moved is a tap, so the
-       path is kept and submitted after a short pause instead. */
+    /* drag across letters, or tap them one at a time */
     var dragCount = 0, tapTimer = null;
-
     function playable(el) {
       return el && el.classList && el.classList.contains('scell') && !el.classList.contains('locked');
     }
-
     host.addEventListener('pointerdown', function (e) {
       if (done) return;
       var el = from(e);
@@ -170,11 +158,9 @@
       clearTimeout(tapTimer);
       var before = path.length;
       add(el);
-      /* tapped somewhere the path cannot reach — start again from there */
       if (path.length === before && playable(el)) { clearPath(); add(el); }
       e.preventDefault();
     });
-
     host.addEventListener('pointermove', function (e) {
       if (!down || done) return;
       var before = path.length;
@@ -182,30 +168,28 @@
       if (path.length !== before) dragCount++;
       e.preventDefault();
     });
-
-    window.addEventListener('pointerup', function () {
+    function onUp() {
       if (!down) return;
       down = false;
-      if (dragCount > 0) { end(); }
+      if (dragCount > 0) end();
       else { clearTimeout(tapTimer); tapTimer = setTimeout(end, 1200); }
-    });
+    }
+    function onCancel() { if (down) { down = false; clearPath(); } }
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
 
-    window.addEventListener('pointercancel', function () {
-      if (down) { down = false; clearPath(); }
-    });
-
-    window.addEventListener('resize', function () {
+    function onResize() {
       sv.innerHTML = ''; live = null;
       Object.keys(found).forEach(function (w) {
-        drawFound(w, PATHS[w], w === SPAN ? 'span' : 'theme');
+        drawFound(w, PATHS[w], w === SPAN ? 'span' : 'theme', false);
       });
       drawLive();
-    });
+    }
+    window.addEventListener('resize', onResize);
 
     return {
       remaining: remaining,
       found: function () { return Object.keys(found); },
-      /* nudge: flash the cells of one unfound word */
       hint: function () {
         var left = remaining().filter(function (w) { return w !== SPAN; });
         if (!left.length) left = remaining();
@@ -220,7 +204,13 @@
         });
         return w;
       },
-      misses: function () { return misses; }
+      destroy: function () {
+        done = true;
+        clearTimeout(tapTimer);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onCancel);
+        window.removeEventListener('resize', onResize);
+      }
     };
   }
 

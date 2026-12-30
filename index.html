@@ -2,65 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b18">
 <title>The Question</title>
+<meta name="claude:search" content="A set of six word puzzle games played in order, where finishing one unlocks the next. Each of the first five reveals one word of a hidden sentence that the final board completes. Includes a letter-guessing game, a tile-grouping game, a trivia dive, a timed word trace and two word-search boards. Dark theme, built for phones. Refreshing starts the whole set over.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
-<style>
-  .hero{text-align:center;padding:34px 0 10px}
-  .hero .mark{
-    font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--rose);
-    font-weight:700;margin-bottom:18px;animation:riseIn .6s both
-  }
-  .hero h1{
-    font-size:clamp(42px,15vw,74px);font-weight:700;line-height:.92;letter-spacing:-.045em;
-    margin:0;animation:riseIn .7s .08s both
-  }
-  .hero h1 em{
-    font-style:normal;display:block;
-    background:linear-gradient(135deg,var(--rose) 10%,var(--gold) 90%);
-    -webkit-background-clip:text;background-clip:text;color:transparent
-  }
-  .hero .for{
-    margin-top:20px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;
-    color:var(--muted);animation:riseIn .7s .18s both
-  }
-  .steps{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:15px}
-  .steps li{display:flex;gap:13px;align-items:flex-start;font-size:14.2px;line-height:1.6;color:#cfd5ef}
-  .steps .dot{
-    flex:0 0 25px;height:25px;border-radius:8px;display:grid;place-items:center;margin-top:1px;
-    background:rgba(255,93,115,.14);border:1px solid rgba(255,93,115,.3);
-    color:var(--rose);font-size:12px;font-weight:700
-  }
-  .steps b{color:var(--text)}
-  .demo{
-    display:flex;gap:6px;justify-content:center;margin:22px 0 4px
-  }
-  .demo span{
-    width:38px;height:38px;border-radius:7px;display:grid;place-items:center;
-    font-weight:700;font-size:16px;border:1px solid var(--line)
-  }
-  .demo span.g{background:var(--green);border-color:var(--green);color:#06210f;
-    animation:flipDemo 2.6s infinite}
-  .demo span:nth-child(2).g{animation-delay:.18s}
-  .demo span:nth-child(3).g{animation-delay:.36s}
-  @keyframes flipDemo{0%,70%,100%{transform:rotateX(0)}80%{transform:rotateX(180deg)}}
-  .view{display:none}
-  .view.on{display:block;animation:fadeIn .4s both}
-  .hub-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;gap:10px}
-  .hub-head h2{font-size:19px;margin:0;letter-spacing:-.01em}
-  .howlink{font-size:12.5px;color:var(--muted);border-bottom:1px dashed var(--line-strong);cursor:pointer}
-  .howlink:hover{color:var(--text)}
-  .footnote{text-align:center;color:#505a85;letter-spacing:.18em;text-transform:uppercase;font-size:10.5px}
-</style>
+<link rel="stylesheet" href="assets/css/games.css">
 </head>
 <body>
 
 <!-- ===================== INTRO ===================== -->
-<div class="wrap view on" id="intro">
+<section class="view on" id="view-intro"><div class="wrap">
   <div class="hero">
     <div class="mark">Six games · One question</div>
     <h1>The<em>Question</em></h1>
@@ -80,7 +35,7 @@
       <li><span class="dot">2</span><div>Every single puzzle in here is <b>about you</b>. The answers are our places, our jokes, our stupidest arguments. Nobody else could finish these.</div></li>
       <li><span class="dot">3</span><div>Each of the first five games unlocks <b>one word</b>. The words land on the board in order and build a sentence.</div></li>
       <li><span class="dot">4</span><div>The sixth game finishes the sentence. That one is <b>the question</b>.</div></li>
-      <li><span class="dot">5</span><div>Your progress saves itself. You can close this and come back — nothing gets lost.</div></li>
+      <li><span class="dot">5</span><div>Nothing saves. <b>Refresh and you start again from game one</b>, so play it through in one go.</div></li>
     </ul>
     <div class="btn-row" style="justify-content:center;margin-top:24px">
       <button class="btn primary" id="begin">Start with game one &nbsp;→</button>
@@ -89,10 +44,10 @@
   </div>
 
   <p class="footnote" style="margin-top:28px">Siva · 2026</p>
-</div>
+</div></section>
 
-<!-- ===================== HUB ===================== -->
-<div class="wrap view" id="hub">
+<!-- ===================== BOARD ===================== -->
+<section class="view" id="view-hub"><div class="wrap">
   <div class="topbar">
     <div class="chip" id="titleTap">The Question</div>
     <div class="chip" id="count">0 / 6</div>
@@ -108,91 +63,23 @@
   <div class="stages" id="stages"></div>
 
   <p class="footnote" style="margin-top:34px">Every answer in here is about you</p>
-</div>
+</div></section>
 
-<script src="assets/js/progress.js"></script>
-<script>
-(function(){
-  var intro = document.getElementById('intro');
-  var hub   = document.getElementById('hub');
-  var SEEN  = 'thequestion.seenintro.v1';
+<!-- ===================== GAMES (filled in on open) ===================== -->
+<section class="view" id="view-wordle"></section>
+<section class="view" id="view-connections"></section>
+<section class="view" id="view-krillion"></section>
+<section class="view" id="view-hunt"></section>
+<section class="view" id="view-strands"></section>
+<section class="view" id="view-question"></section>
 
-  function show(which){
-    intro.classList.toggle('on', which === 'intro');
-    hub.classList.toggle('on', which === 'hub');
-    window.scrollTo(0,0);
-  }
-
-  /* returning players land straight on the board */
-  var seen = false;
-  try { seen = localStorage.getItem(SEEN) === '1'; } catch(e){}
-  if (seen) show('hub');
-
-  document.getElementById('begin').addEventListener('click', function(){
-    try { localStorage.setItem(SEEN,'1'); } catch(e){}
-    var st = TQ.state();
-    /* straight into the first unfinished game */
-    for (var i=0;i<TQ.STAGES.length;i++){
-      if (st.done.indexOf(TQ.STAGES[i].id) === -1){
-        location.href = 'games/' + TQ.STAGES[i].file; return;
-      }
-    }
-    show('hub');
-  });
-
-  document.getElementById('howAgain').addEventListener('click', function(){ show('intro'); });
-
-  function paint(){
-    var st = TQ.state();
-    var done = st.done.length;
-    document.getElementById('count').textContent = done + ' / 6';
-
-    /* ---- sentence strip ---- */
-    var sEl = document.getElementById('sentence');
-    sEl.innerHTML = '';
-    TQ.STAGES.forEach(function(s, i){
-      var d = document.createElement('div');
-      var isDone = st.done.indexOf(s.id) !== -1;
-      if (s.id === 'question'){
-        d.className = 'frag ' + (isDone ? 'open' : 'final');
-        d.textContent = isDone ? '♥' : '???';
-      } else {
-        d.className = 'frag ' + (isDone ? 'open' : 'locked');
-        d.textContent = isDone ? s.frag : s.frag.replace(/[^ ]/g,'•');
-      }
-      d.style.animationDelay = (i*0.06) + 's';
-      sEl.appendChild(d);
-    });
-
-    /* ---- stage list ---- */
-    var wrap = document.getElementById('stages');
-    wrap.innerHTML = '';
-    TQ.STAGES.forEach(function(s, i){
-      var isDone = st.done.indexOf(s.id) !== -1;
-      var isOpen = TQ.isOpen(s.id);
-      var el = document.createElement(isOpen ? 'a' : 'div');
-      el.className = 'stage ' + (isDone ? 'done ' : '') + (isOpen ? 'open' : 'locked');
-      el.style.animationDelay = (0.1 + i*0.05) + 's';
-      if (isOpen) el.href = 'games/' + s.file;
-      el.innerHTML =
-        '<div class="num">' + (isDone ? '✓' : (isOpen ? s.n : '🔒')) + '</div>' +
-        '<div class="meta"><div class="nm">' + s.name + '</div>' +
-        '<div class="ds">' + (isDone ? 'Done — unlocked “' + s.frag + '”'
-             : (isOpen ? s.desc : 'Finish game ' + (s.n-1) + ' first')) + '</div></div>' +
-        '<div class="arrow">' + (isOpen ? '→' : '') + '</div>';
-      if (s.id === 'question' && isOpen && !isDone){
-        el.style.borderColor = 'rgba(255,93,115,.5)';
-        el.style.animation = 'riseIn .5s both, pulseGlow 2.2s 1s infinite';
-        el.querySelector('.ds').textContent = 'Everything has been leading here.';
-      }
-      wrap.appendChild(el);
-    });
-  }
-
-  paint();
-  TQ.secretReset(document.getElementById('titleTap'));
-  window.addEventListener('pageshow', paint);
-})();
-</script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/strands-engine.js"></script>
+<script src="assets/js/games/wordle.js"></script>
+<script src="assets/js/games/connections.js"></script>
+<script src="assets/js/games/krillion.js"></script>
+<script src="assets/js/games/hunt.js"></script>
+<script src="assets/js/games/strands.js"></script>
+<script src="assets/js/games/question.js"></script>
 </body>
 </html>
