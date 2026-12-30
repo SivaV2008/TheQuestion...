@@ -9,7 +9,7 @@
     { id:'connections', n:2, name:'Groups of Four', desc:'Sixteen tiles. Four groups.',                  frag:"THERE'S" },
     { id:'krillion',    n:3, name:'The Daily Dive', desc:'Seven prompts. Rarer answers sink deeper.',  frag:'SOMETHING' },
     { id:'hunt',        n:4, name:'Letter Chase',   desc:'Trace the hidden words. 90 seconds.',        frag:"I'VE BEEN" },
-    { id:'strands',     n:5, name:'Loose Ends',     desc:'One theme. Six answers.',                    frag:'MEANING TO ASK' },
+    { id:'strands',     n:5, name:'Loose Ends',     desc:'One theme. Six answers.',                    frag:'MEANING TO ASK PROPERLY' },
     { id:'question',    n:6, name:'The Question',   desc:'One last board.',                            frag:'???' }
   ];
 

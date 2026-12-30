@@ -11,7 +11,7 @@ App.games.question = function (root) {
       '</div>' +
       '<div class="sentence-sofar">' +
         '<span>SAMARA</span><span>THERE\u2019S</span><span>SOMETHING</span>' +
-        '<span>I\u2019VE BEEN</span><span>MEANING TO ASK</span><span class="last">???</span>' +
+        '<span>I\u2019VE BEEN</span><span>MEANING TO ASK PROPERLY</span><span class="last">???</span>' +
       '</div>' +
       '<p class="eyebrow" style="color:var(--rose)">The Question</p>' +
       '<h1 class="title">Last board.</h1>' +
