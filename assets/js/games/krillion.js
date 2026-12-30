@@ -209,6 +209,7 @@ App.games.krillion = function (root) {
     qtext.classList.add('swap');
     ans.value = '';
     fb.textContent = '';
+    fb.className = 'fb plain';
     fb.classList.remove('deep');
     tries = 0;
     skip.style.display = 'none';
@@ -239,13 +240,27 @@ App.games.krillion = function (root) {
   var answered = [];
   function logRow(text, d) { answered.push({ a: text, d: d }); }
 
+  /* a rank on every answer, scaled by how rare it was */
+  var TIERS = {
+    1: ['FLOATER', 'DRIFTER', 'TOP WATER'],
+    2: ['DEEP CUT', 'GOOD DROP', 'SOLID DIVE'],
+    3: ['TRENCH FIND', 'DEAD ON', 'ONLY YOU']
+  };
+  function rank(d) {
+    var set = TIERS[d] || TIERS[1];
+    return set[Math.floor(Math.random() * set.length)];
+  }
+
   function advance(answerText, d, msg) {
     busy = true;
     points += d;
     updateDepth();
     logRow(answerText || '(let it go)', d);
-    fb.innerHTML = msg || '';
-    fb.classList.toggle('deep', d >= 3);
+    fb.className = 'fb';
+    fb.innerHTML =
+      '<span class="tier t' + d + '">' + rank(d) + '</span>' +
+      '<span class="gain">+' + (d * 254) + 'm</span>';
+    if (msg) fb.innerHTML += '<span class="fbnote">' + msg + '</span>';
     go.textContent = (i === PROMPTS.length - 1) ? 'SURFACE' : 'NEXT \u2192';
     skip.style.display = 'none';
     if (d >= 3) App.buzz([12, 40, 12]);
@@ -284,6 +299,7 @@ App.games.krillion = function (root) {
     var card = root.querySelector('.card-q');
     card.classList.add('shake');
     setTimeout(function () { card.classList.remove('shake'); }, 560);
+    fb.className = 'fb plain';
     fb.innerHTML = 'Try again. Anything counts.';
     ans.select();
   }
