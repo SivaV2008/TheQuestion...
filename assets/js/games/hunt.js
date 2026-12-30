@@ -10,7 +10,7 @@ App.games.hunt = function (root) {
 
   var NOTE = {
     SAMMY: 'SAMMY. Of course it was in there.',
-    ACED:  'ACED. Both of those SATs, casually.',
+    ACED:  'ACED. Did fantastic on the SAT.',
     BEST:  'BEST. Not up for debate.',
     GOAT:  'GOAT. You, obviously.'
   };

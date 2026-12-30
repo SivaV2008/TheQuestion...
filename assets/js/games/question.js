@@ -201,6 +201,7 @@ App.games.question = function (root) {
       '<div class="final">' +
         '<h2>YES.</h2>' +
         '<p>Now come tell me in person.</p>' +
+        '<p class="iloveyou">I love you so much.</p>' +
       '</div>';
     App.buzz([25, 80, 25, 80, 25, 80, 60]);
   }

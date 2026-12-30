@@ -68,6 +68,9 @@
         active = { id: id, teardown: typeof t === 'function' ? t : null };
       }
 
+      var heads = el.querySelectorAll('.title, .bigtitle, .hub-head h2');
+      for (var h = 0; h < heads.length; h++) App.letters(heads[h], 0.1 + h * 0.06);
+
       global.scrollTo(0, 0);
     },
 
@@ -122,6 +125,23 @@
       t.classList.add('show');
       clearTimeout(t._h);
       t._h = setTimeout(function () { t.classList.remove('show'); }, ms || 1900);
+    },
+
+    /* split a heading into letters so it can type itself in */
+    letters: function (el, base) {
+      if (!el || el.dataset.lt) return;
+      var txt = el.textContent;
+      if (!txt) return;
+      el.dataset.lt = '1';
+      el.textContent = '';
+      var b = base || 0;
+      txt.split('').forEach(function (ch, i) {
+        var sp = document.createElement('span');
+        sp.className = 'lt';
+        sp.textContent = ch;
+        sp.style.animationDelay = (b + i * 0.032).toFixed(3) + 's';
+        el.appendChild(sp);
+      });
     },
 
     buzz: function (pattern) {
