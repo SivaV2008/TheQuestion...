@@ -5,14 +5,13 @@ App.games.wordle = function (root) {
   var ROWS = 6, COLS = 5;
 
   root.innerHTML =
-    '<div class="wrap">' +
+    '<div class="wrap puzzle">' +
       '<div class="topbar">' +
         '<button class="back" data-back>\u2190 Board</button>' +
         '<div class="chip">Game 1 of 6</div>' +
       '</div>' +
-      '<p class="eyebrow">First Word</p>' +
-      '<h1 class="title">Five letters.</h1>' +
-      '<p class="clue">Something I call you that nobody else gets to.</p>' +
+      '<p class="eyebrow">Five Letters</p>' +
+      '<h1 class="title">Guess the word.</h1>' +
       '<div class="board" id="w-board"></div>' +
       '<p class="hint" id="w-hint"></p>' +
       '<div class="kb" id="w-kb"></div>' +

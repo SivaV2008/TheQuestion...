@@ -13,7 +13,7 @@ App.games.strands = function (root) {
   };
 
   root.innerHTML =
-    '<div class="wrap">' +
+    '<div class="wrap puzzle">' +
       '<div class="topbar">' +
         '<button class="back" data-back>\u2190 Board</button>' +
         '<div class="chip">Game 5 of 6</div>' +
@@ -33,6 +33,7 @@ App.games.strands = function (root) {
       '<div class="btn-row" style="justify-content:center">' +
         '<button class="btn ghost" id="s-hint">Nudge me</button>' +
       '</div>' +
+      '<p class="hintnote">The nudge lights the letters one at a time \u2014 watch it closely and it gives you the order, not just the letters.</p>' +
     '</div>';
 
   root.querySelector('#s-theme').textContent = D.theme;

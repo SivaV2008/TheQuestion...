@@ -11,21 +11,22 @@ App.games.connections = function (root) {
       note:'Picked carefully. Ask me to defend any of them.' },
     { cat:'Only makes sense to us', lvl:2,
       words:['CONVOLUTED','MAXTON','PHONK','DUO'],
+      reveal:{ DUO:'DUO (best)' },
       note:'Four words that would get us committed in front of anyone else.' },
     { cat:'MIDDLE ___', lvl:3,
-      words:['FINGER','SCHOOL','NAME','EAST'],
+      words:['FINGER','SCHOOL','NAME','GROUND'],
+      reveal:{ SCHOOL:'SCHOOL (your friends)', NAME:'NAME (none)' },
       note:'You know exactly which one of these is the real category. IJBU.' }
   ];
 
   root.innerHTML =
-    '<div class="wrap">' +
+    '<div class="wrap puzzle">' +
       '<div class="topbar">' +
         '<button class="back" data-back>\u2190 Board</button>' +
         '<div class="chip">Game 2 of 6</div>' +
       '</div>' +
-      '<p class="eyebrow">Common Threads</p>' +
-      '<h1 class="title">Four groups of four.</h1>' +
-      '<p class="clue">All sixteen are ours. Some of them twice.</p>' +
+      '<p class="eyebrow">Groups of Four</p>' +
+      '<h1 class="title">Create four groups of four.</h1>' +
       '<div id="c-solved" style="margin-top:18px"></div>' +
       '<div class="grid" id="c-grid"></div>' +
       '<div class="lives" id="c-lives"></div>' +
@@ -87,7 +88,9 @@ App.games.connections = function (root) {
     var b = document.createElement('div');
     b.className = 'solved c' + g.lvl;
     b.innerHTML = '<div class="cat">' + g.cat + '</div>' +
-                  '<div class="mem">' + g.words.join('  \u00B7  ') + '</div>';
+                  '<div class="mem">' + g.words.map(function(w){
+                    return (g.reveal && g.reveal[w]) ? g.reveal[w] : w;
+                  }).join('  \u00B7  ') + '</div>';
     return b;
   }
 

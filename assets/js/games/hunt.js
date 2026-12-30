@@ -1,7 +1,7 @@
 /* ---- Game 4: Letter Chase ---- */
 App.games.hunt = function (root) {
 
-  var DATA = {"rows": 4, "cols": 4, "grid": ["HONK", "PATO", "MESU", "BMYD"], "targets": ["SAMMY", "DUO", "BEST", "PHONK"], "bonus": ["AMP", "ANT", "ANTS", "APE", "APES", "ATE", "BEAM", "BEAN", "BEAST", "BEAT", "BET", "BETS", "DUST", "DYE", "EAST", "EASY", "EAT", "EATS", "HAM", "HASTE", "HAT", "HATE", "HOP", "HOPE", "HOT", "KNOT", "MAN", "MAP", "MASON", "MAST", "MATE", "MEAN", "MEANT", "MEAT", "NAME", "NAP", "NOSE", "NOTE", "OAT", "ONTO", "OUST", "OUT", "PAN", "PANT", "PAST", "PASTE", "PAT", "PEST", "PET", "PHASE", "PHOTO", "POT", "SAME", "SANK", "SAP", "SAT", "SEA", "SEAM", "SEAT", "SET", "SON", "STAMP", "STEAM", "STEM", "STEP", "STOP", "STUD", "STUDY", "TAME", "TAN", "TANK", "TAP", "TAPE", "TEA", "TEAM", "TEMPO", "TON", "TOP", "USE", "YEAST", "YES", "YET"]};   /* <- grid, target words and the bonus dictionary */
+  var DATA = {"rows": 4, "cols": 4, "grid": ["YTSG", "MEAO", "MBRC", "ASDE"], "targets": ["SAMMY", "ACED", "BEST", "GOAT"], "bonus": ["ACE", "ACRE", "AGO", "ARC", "ARE", "ATE", "BAG", "BAGS", "BAR", "BARE", "BARS", "BASE", "BAT", "BATS", "BEAR", "BEARD", "BEAST", "BEAT", "BET", "BETS", "BRAG", "BRED", "CAB", "CAR", "CARD", "CARE", "CARS", "CASE", "CAST", "CAT", "CATS", "COAST", "COAT", "CORD", "CORE", "COST", "CRAB", "CRATE", "CREST", "DRAB", "DRAG", "EAR", "EAST", "EAT", "EATS", "ERA", "ERASE", "GARB", "GAS", "GATE", "MEAT", "MERE", "OAR", "OAT", "RACE", "RAG", "RAT", "RATE", "RED", "REST", "ROAST", "ROSE", "SAME", "SAT", "SEA", "SEAT", "SET", "SOAR", "SORE", "STAB", "STAR", "STARE", "STEM", "TAG", "TAR", "TEA", "TEAR", "YEAR", "YEAST", "YES", "YET"]};   /* <- grid, target words and the bonus dictionary */
 
   var ROWS = DATA.rows, COLS = DATA.cols;
   var letters = DATA.grid.map(function (r) { return r.split(''); });
@@ -10,9 +10,9 @@ App.games.hunt = function (root) {
 
   var NOTE = {
     SAMMY: 'SAMMY. Of course it was in there.',
-    DUO:   'DUO. Best in the world, allegedly.',
-    BEST:  'BEST. See above.',
-    PHONK: 'PHONK. Mongolian, presumably.'
+    ACED:  'ACED. Both of those SATs, casually.',
+    BEST:  'BEST. Not up for debate.',
+    GOAT:  'GOAT. You, obviously.'
   };
 
   root.innerHTML =

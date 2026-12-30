@@ -147,7 +147,7 @@ zebra zero zest zinc zone zoom
 
 WORDS = sorted(set(w.upper() for w in WORDS if len(w) >= 3))
 
-TARGETS = ["SAMMY", "DUO", "BEST", "PHONK"]
+TARGETS = ["SAMMY", "ACED", "BEST", "GOAT"]
 W = H = 4
 
 def nbrs(r, c):
@@ -250,6 +250,6 @@ data = {
     "targetPaths": {k: [[r, c] for r, c in v] for k, v in paths.items()},
     "bonus": sorted(set(found) - set(TARGETS)),
 }
-with open("C:/Users/uvadr/AppData/Local/Temp/claude/s/076996209065/scratchpad/gen/hunt.json", "w") as f:
+with open("./hunt.json", "w") as f:
     json.dump(data, f, indent=1)
 print("written")

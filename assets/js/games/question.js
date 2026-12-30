@@ -12,7 +12,7 @@ App.games.question = function (root) {
   };
 
   root.innerHTML =
-    '<div class="wrap" id="q-play">' +
+    '<div class="wrap puzzle" id="q-play">' +
       '<div class="topbar">' +
         '<button class="back" data-back>\u2190 Board</button>' +
         '<div class="chip" style="border-color:rgba(255,93,115,.45);color:var(--rose)">Game 6 of 6</div>' +
@@ -36,11 +36,10 @@ App.games.question = function (root) {
       '<div class="btn-row" style="justify-content:center">' +
         '<button class="btn ghost" id="q-hint">Nudge me</button>' +
       '</div>' +
+      '<p class="hintnote">The nudge lights the letters one at a time \u2014 watch it closely and it gives you the order, not just the letters.</p>' +
     '</div>' +
     '<div id="reveal"><div class="rinner" id="q-inner">' +
       '<h1 class="qline" id="q-line"></h1>' +
-      '<p class="rsub">Five games of your own jokes, your own places, your own name. ' +
-        'This was always where it was going.</p>' +
       '<div class="answers">' +
         '<button id="yes">YES</button>' +
         '<button id="maybe">Can I think about it?</button>' +
@@ -187,12 +186,9 @@ App.games.question = function (root) {
     root.querySelector('#q-inner').innerHTML =
       '<div class="final">' +
         '<h2>Take all the time you want.</h2>' +
-        '<p>Genuinely. No timer on this one, no mistakes counter, nothing runs out.' +
-        ' I am not going anywhere and neither is the question.</p>' +
         '<div class="btn-row" style="justify-content:center;margin-top:26px">' +
           '<button class="btn primary" id="yes2">\u2026okay, yes</button>' +
         '</div>' +
-        '<div class="sig">The best duo in the world</div>' +
       '</div>';
     root.querySelector('#yes2').addEventListener('click', said);
   }
@@ -204,10 +200,7 @@ App.games.question = function (root) {
     root.querySelector('#q-inner').innerHTML =
       '<div class="final">' +
         '<h2>YES.</h2>' +
-        '<p>Six games and you did not miss a single reference, because every answer in there' +
-        ' was yours to begin with.</p>' +
-        '<p style="margin-top:14px">Now come tell me in person. I will act surprised.</p>' +
-        '<div class="sig">Samara &amp; Siva \u00B7 best duo in the world</div>' +
+        '<p>Now come tell me in person.</p>' +
       '</div>';
     App.buzz([25, 80, 25, 80, 25, 80, 60]);
   }

@@ -11,7 +11,7 @@
 
     var host = cfg.mount;
     host.innerHTML =
-      '<svg class="sv" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>' +
+      '<svg class="sv"></svg>' +
       '<div class="sgrid"></div>';
     var gridEl = host.querySelector('.sgrid');
     var sv = host.querySelector('.sv');
@@ -32,10 +32,21 @@
 
     var path = [], down = false, found = {}, misses = 0, done = false, live = null;
 
+    /* pixel space, 1 unit = 1 css px, so the band is never squashed */
+    function syncBox() {
+      var w = gridEl.clientWidth, h = gridEl.clientHeight;
+      if (!w || !h) return false;
+      sv.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      return true;
+    }
+    function band() {
+      var w = gridEl.clientWidth || 300;
+      return Math.max(9, (w / cols) * 0.34);
+    }
     function centerOf(el) {
       var b = el.getBoundingClientRect(), g = gridEl.getBoundingClientRect();
-      return { x: (b.left + b.width / 2 - g.left) / g.width * 100,
-               y: (b.top + b.height / 2 - g.top) / g.height * 100 };
+      return { x: b.left + b.width / 2 - g.left,
+               y: b.top + b.height / 2 - g.top };
     }
     function polyline(pts, cls, width) {
       var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -44,18 +55,17 @@
       p.setAttribute('stroke-width', width || '3');
       p.setAttribute('stroke-linecap', 'round');
       p.setAttribute('stroke-linejoin', 'round');
-      p.setAttribute('vector-effect', 'non-scaling-stroke');
       p.setAttribute('class', cls);
       return p;
     }
     function drawLive() {
       if (live) { live.remove(); live = null; }
       if (path.length < 2) return;
-      live = polyline(path.map(function (p) { return centerOf(at(p[0], p[1])); }), 'ln live', 3);
+      live = polyline(path.map(function (p) { return centerOf(at(p[0], p[1])); }), 'ln live', band() * 0.8);
       sv.appendChild(live);
     }
     function drawFound(word, cellPath, kind, animate) {
-      var p = polyline(cellPath.map(function (q) { return centerOf(at(q[0], q[1])); }), 'ln ' + kind, 3.4);
+      var p = polyline(cellPath.map(function (q) { return centerOf(at(q[0], q[1])); }), 'ln ' + kind, band());
       sv.appendChild(p);
       if (animate === false) return;
       var len = p.getTotalLength ? p.getTotalLength() : 200;
@@ -179,6 +189,7 @@
     window.addEventListener('pointercancel', onCancel);
 
     function onResize() {
+      syncBox();
       sv.innerHTML = ''; live = null;
       Object.keys(found).forEach(function (w) {
         drawFound(w, PATHS[w], w === SPAN ? 'span' : 'theme', false);
@@ -186,6 +197,13 @@
       drawLive();
     }
     window.addEventListener('resize', onResize);
+
+    /* the grid has no measured size until it has been laid out once */
+    syncBox();
+    requestAnimationFrame(function () { syncBox(); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { onResize(); });
+    }
 
     return {
       remaining: remaining,

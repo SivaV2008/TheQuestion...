@@ -5,8 +5,8 @@
 (function (global) {
 
   var STAGES = [
-    { id:'wordle',      n:1, name:'First Word',     desc:'Five letters. Six tries.',                   frag:'SAMARA' },
-    { id:'connections', n:2, name:'Common Threads', desc:'Find four groups of four.',                  frag:"THERE'S" },
+    { id:'wordle',      n:1, name:'Five Letters',   desc:'Five letters. Six tries.',                   frag:'SAMARA' },
+    { id:'connections', n:2, name:'Groups of Four', desc:'Sixteen tiles. Four groups.',                  frag:"THERE'S" },
     { id:'krillion',    n:3, name:'The Daily Dive', desc:'Seven prompts. Rarer answers sink deeper.',  frag:'SOMETHING' },
     { id:'hunt',        n:4, name:'Letter Chase',   desc:'Trace the hidden words. 90 seconds.',        frag:"I'VE BEEN" },
     { id:'strands',     n:5, name:'Loose Ends',     desc:'One theme. Six answers.',                    frag:'MEANING TO ASK' },

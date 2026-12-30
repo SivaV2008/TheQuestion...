@@ -336,3 +336,95 @@ svg.sv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events
 button.back{cursor:pointer}
 .view{display:none}
 .view.on{display:block;animation:fadeIn .4s both}
+
+/* ================================================================
+   Daily-puzzle look: light board, standard correctness colours.
+   The hub, the dive and the final reveal stay dark.
+   ================================================================ */
+#view-wordle,#view-connections,#view-strands,#view-question{
+  background:#fff;min-height:100vh;min-height:100dvh
+}
+.wrap.puzzle{color:#1a1a1b;padding-bottom:40px}
+.wrap.puzzle .eyebrow{color:#787c7e}
+.wrap.puzzle .title{color:#1a1a1b;font-size:clamp(22px,6.2vw,30px);text-align:center;margin-bottom:18px}
+.wrap.puzzle .clue{color:#5c6063}
+.wrap.puzzle .back{color:#5c6063;border-color:#d3d6da;background:#fff}
+.wrap.puzzle .back:hover{color:#1a1a1b;border-color:#878a8c}
+.wrap.puzzle .chip{color:#787c7e;border-color:#d3d6da}
+.wrap.puzzle .btn{border-color:#878a8c;background:#fff;color:#1a1a1b}
+.wrap.puzzle .btn:hover{background:#f3f3f3}
+.wrap.puzzle .btn.primary{background:#1a1a1b;color:#fff;border-color:#1a1a1b;box-shadow:none}
+.wrap.puzzle .btn[disabled]{opacity:1;background:#fff;color:#b9bcc0;border-color:#d3d6da}
+
+/* ---- letter tiles ---- */
+.wrap.puzzle .tile{
+  border:2px solid #d3d6da;background:#fff;color:#1a1a1b;border-radius:0;
+  font-size:30px;line-height:1
+}
+.wrap.puzzle .tile.filled{border-color:#878a8c;background:#fff}
+.wrap.puzzle .tile.g{background:#6aaa64;border-color:#6aaa64;color:#fff}
+.wrap.puzzle .tile.y{background:#c9b458;border-color:#c9b458;color:#fff}
+.wrap.puzzle .tile.x{background:#787c7e;border-color:#787c7e;color:#fff}
+.wrap.puzzle .hint{color:#6aaa64}
+.wrap.puzzle .key{background:#d3d6da;color:#1a1a1b;font-weight:700;border-radius:4px}
+.wrap.puzzle .key.g{background:#6aaa64;color:#fff}
+.wrap.puzzle .key.y{background:#c9b458;color:#fff}
+.wrap.puzzle .key.x{background:#787c7e;color:#fff}
+
+/* ---- grouping tiles ---- */
+.wrap.puzzle .cell{
+  background:#efefe6;border:0;color:#1a1a1b;border-radius:6px;
+  font-size:clamp(9px,2.9vw,13.5px)
+}
+.wrap.puzzle .cell.sel{background:#5a594e;color:#fff}
+.wrap.puzzle .solved{color:#1a1a1b;border-radius:6px}
+.wrap.puzzle .solved .cat{opacity:1;font-weight:700}
+.wrap.puzzle .c0{background:#f9df6d}
+.wrap.puzzle .c1{background:#a0c35a}
+.wrap.puzzle .c2{background:#b0c4ef}
+.wrap.puzzle .c3{background:#ba81c5}
+.wrap.puzzle .lives{color:#1a1a1b}
+.wrap.puzzle .pip{background:#5a594e}
+.wrap.puzzle .pip.gone{background:transparent;border-color:#c4c4c4}
+
+/* ---- traced boards ---- */
+.wrap.puzzle .themecard{background:#edf4f8;border:1px solid #c9dde8;color:#1a1a1b}
+.wrap.puzzle .themecard .lbl{color:#5c7a8a}
+.wrap.puzzle .scell{color:#1a1a1b;font-weight:700}
+.wrap.puzzle .scell.on{background:#d7c7f5;color:#1a1a1b}
+.wrap.puzzle .scell.miss{background:#f3c0c6}
+.wrap.puzzle .scell.locked.theme{background:#aedfee;color:#1a1a1b}
+.wrap.puzzle .scell.locked.span{background:#f8cd05;color:#1a1a1b}
+.wrap.puzzle .scell.hintglow{animation:hintPulseLight 1.9s ease}
+@keyframes hintPulseLight{0%,100%{background:transparent}30%,70%{background:#d7c7f5}}
+.wrap.puzzle .ln.live{stroke:#d7c7f5}
+.wrap.puzzle .ln.theme{stroke:#aedfee}
+.wrap.puzzle .ln.span{stroke:#f8cd05}
+.wrap.puzzle .scur{color:#5a4b86}
+.wrap.puzzle .progressline{color:#5c6063}
+.wrap.puzzle .wchip{background:#aedfee;border-color:#8ec9dd;color:#13404f}
+.wrap.puzzle .wchip.span{background:#f8cd05;border-color:#dcb600;color:#4a3a00}
+.wrap.puzzle .hintnote{
+  text-align:center;font-size:12.5px;color:#5c6063;margin:10px 0 0;line-height:1.5
+}
+
+/* the final board keeps the unlocked words readable on white */
+.wrap.puzzle .sentence-sofar span{background:#f9df6d;color:#1a1a1b}
+.wrap.puzzle .sentence-sofar span.last{background:#fff;color:#b4262f;border-color:#e2a5a9}
+
+/* traced bands sit behind the letters */
+svg.sv{z-index:1}
+.sgrid{z-index:2}
+.ln{opacity:1}
+.ln.live{opacity:.85}
+
+/* ---- the dive recap ---- */
+.recap{animation:riseIn .5s both;margin-top:10px}
+.recapline{text-align:center;color:#cfe9f6;font-size:15px;line-height:1.6;margin:0 auto;max-width:360px}
+.recaplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.recaplist li{
+  padding:11px 13px;border-radius:10px;background:rgba(140,220,255,.07);
+  border:1px solid rgba(120,200,255,.2);display:flex;flex-direction:column;gap:4px
+}
+.recaplist .rq{font-size:12.5px;color:#8fc3db;line-height:1.45}
+.recaplist .ra{font-size:14.5px;font-weight:700;color:var(--gold)}
