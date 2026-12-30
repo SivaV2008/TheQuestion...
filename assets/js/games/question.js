@@ -3,14 +3,6 @@ App.games.question = function (root) {
 
   var D = {"theme": "The only question that matters", "rows": 9, "cols": 6, "grid": ["YREVFR", "MGLREO", "EYILLF", "OBAWIR", "UPSLIA", "LAWERE", "ETRANA", "OGEYDM", "ETHSSA"], "spangram": "WILLYOUBEMYGIRLFRIEND", "words": ["TOGETHER", "FOREVER", "SAMARA", "PLEASE", "ALWAYS"], "paths": {"WILLYOUBEMYGIRLFRIEND": [[3, 3], [3, 4], [2, 3], [1, 2], [2, 1], [3, 0], [4, 0], [3, 1], [2, 0], [1, 0], [0, 0], [1, 1], [2, 2], [1, 3], [2, 4], [2, 5], [3, 5], [4, 4], [5, 5], [6, 4], [7, 4]], "TOGETHER": [[6, 1], [7, 0], [7, 1], [8, 0], [8, 1], [8, 2], [7, 2], [6, 2]], "FOREVER": [[0, 4], [1, 5], [0, 5], [1, 4], [0, 3], [0, 2], [0, 1]], "SAMARA": [[8, 4], [8, 5], [7, 5], [6, 5], [5, 4], [4, 5]], "PLEASE": [[4, 1], [5, 0], [6, 0], [5, 1], [4, 2], [5, 3]], "ALWAYS": [[3, 2], [4, 3], [5, 2], [6, 3], [7, 3], [8, 3]]}};   /* <- board, theme words and their paths */
 
-  var NOTES = {
-    SAMARA:'Your name, obviously. It was always going to be in here.',
-    ALWAYS:'Always.',
-    FOREVER:'Forever. No notes.',
-    TOGETHER:'Together. Best duo in the world, remember.',
-    PLEASE:'Please. Genuinely, please.'
-  };
-
   root.innerHTML =
     '<div class="wrap puzzle" id="q-play">' +
       '<div class="topbar">' +
@@ -23,8 +15,7 @@ App.games.question = function (root) {
       '</div>' +
       '<p class="eyebrow" style="color:var(--rose)">The Question</p>' +
       '<h1 class="title">Last board.</h1>' +
-      '<p class="clue">Five answers, and one long one that runs the whole width of the grid. ' +
-        'Find that one and you have the rest of the sentence.</p>' +
+      '<p class="clue">Five answers, and one that runs the whole width.</p>' +
       '<div class="themecard">' +
         '<div class="lbl">Today\u2019s theme</div>' +
         '<div class="th" id="q-theme"></div>' +
@@ -36,7 +27,7 @@ App.games.question = function (root) {
       '<div class="btn-row" style="justify-content:center">' +
         '<button class="btn ghost" id="q-hint">Nudge me</button>' +
       '</div>' +
-      '<p class="hintnote">The nudge lights the letters one at a time \u2014 watch it closely and it gives you the order, not just the letters.</p>' +
+      '<p class="hintnote">The nudge gives the order too, not just the letters.</p>' +
     '</div>' +
     '<div id="reveal"><div class="rinner" id="q-inner">' +
       '<h1 class="qline" id="q-line"></h1>' +
@@ -65,7 +56,7 @@ App.games.question = function (root) {
       chip.textContent = w;
       list.appendChild(chip);
       prog.textContent = n + ' of ' + total + ' found';
-      App.toast(NOTES[w] || w, 2400);
+      App.toast(w, 1600);
     },
     onMiss: function (m) { if (m === 4) App.toast('The long one touches both edges.', 2400); },
     onMsg: function (m) { App.toast(m, 1200); },
@@ -125,13 +116,13 @@ App.games.question = function (root) {
   function dodge(e) {
     if (caught || dodges >= MAXD) return false;
     var now = Date.now();
-    /* pointerenter and pointerdown both fire for one touch — only dodge once */
+    /* pointerenter and pointerdown both fire for one touch, so only dodge once */
     if (now - lastDodge < 260) { if (e) e.preventDefault(); return true; }
     lastDodge = now;
     if (e) { e.preventDefault(); e.stopPropagation(); }
 
     /* it starts inside an animated box, which would anchor position:fixed to
-       that box instead of the screen — so move it to the body on first run */
+       that box instead of the screen, so move it to the body on first run */
     if (maybe.parentNode !== document.body) {
       var r = maybe.getBoundingClientRect();
       document.body.appendChild(maybe);

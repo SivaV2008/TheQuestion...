@@ -123,7 +123,7 @@ App.games.wordle = function (root) {
         });
       }, settle);
       setTimeout(function () {
-        App.unlock('wordle', 'That is the only name in the puzzle that matters. Five more games to go.');
+        App.unlock('wordle', '');
       }, settle + 900);
       return;
     }
@@ -132,7 +132,7 @@ App.games.wordle = function (root) {
       over = true;
       setTimeout(function () {
         hintEl.innerHTML = 'It was <b>SAMMY</b>. Obviously.';
-        App.unlock('wordle', 'Close enough. It was always going to be your name.');
+        App.unlock('wordle', '');
       }, settle);
       return;
     }

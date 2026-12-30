@@ -4,20 +4,16 @@ App.games.connections = function (root) {
   /* <- the four groups live here */
   var GROUPS = [
     { cat:'Every place we have ever been', lvl:0,
-      words:['MOVIES','PARK','LIBRARY','BLEACHERS'],
-      note:'Five locations in the entire history of us. Tragic.' },
+      words:['MOVIES','PARK','LIBRARY','BLEACHERS'] },
     { cat:'Four words I would use for you', lvl:1,
-      words:['RELENTLESS','CHARISMATIC','LEADER','BENEVOLENT'],
-      note:'Picked carefully. Ask me to defend any of them.' },
+      words:['RELENTLESS','CHARISMATIC','LEADER','BENEVOLENT'] },
     { cat:'Only makes sense to us', lvl:2,
       words:['CONVOLUTED','MAXTON','PHONK','DUO'],
-      reveal:{ DUO:'DUO (best)' },
-      note:'Four words that would get us committed in front of anyone else.' },
+      reveal:{ DUO:'DUO (best)' } },
     { cat:'MIDDLE ___', lvl:3,
       words:['FINGER','SCHOOL','NAME','GROUND'],
       reveal:{ SCHOOL:'SCHOOL (your friends)', NAME:'NAME (none)',
-               GROUND:'GROUND (because we always compromise)' },
-      note:'You know exactly which one of these is the real category. IJBU.' }
+               GROUND:'GROUND (because we always compromise)' } }
   ];
 
   root.innerHTML =
@@ -107,7 +103,6 @@ App.games.connections = function (root) {
       solvedWrap.appendChild(bandFor(g));
       selected = [];
       paintGrid();
-      App.toast(g.note, 3200);
       locked = false;
       if (cb) cb();
     }, 620);

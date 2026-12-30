@@ -7,65 +7,47 @@ App.games.krillion = function (root) {
      almost anything sensible scores, the inside jokes hit the trench. */
   var PROMPTS = [
     { q:'Name something Samara is flatly better at than me.',
-      best:'Fortnite. Obviously Fortnite.',
-      a:[ {k:['fortnite','fortnight','fort nite','aim','building','clutch','clutching','gaming','games','video games','shooting'],d:3,
-            m:'The deepest answer available. You have the clips. I have excuses.'},
-          {k:['everything','all of it','most things','anything','literally everything'],d:3,
-            m:'Rude. Accurate. Straight to the bottom.'},
-          {k:['arguing','argue','debating','debate','winning arguments','yapping','talking'],d:2,
-            m:'You have never once conceded. Not once.'},
-          {k:['school','grades','studying','study','sat','tests','test','academics','exams','homework'],d:2,
-            m:'Obviously.'},
-          {k:['leading','leadership','leader','organizing','planning','running things'],d:2,
-            m:'Certified.'},
-          {k:['singing','dancing','memory','roasting','cooking','driving','sleeping','math','reading','writing'],d:2,
-            m:'I will allow it. You are better at that too.'} ] },
+      best:'Fortnite.',
+      a:[ {k:['fortnite','fortnight','fort nite','aim','building','clutch','clutching','gaming','games','video games','shooting'],d:3},
+          {k:['everything','all of it','most things','anything','literally everything'],d:3},
+          {k:['arguing','argue','debating','debate','winning arguments','yapping','talking'],d:2},
+          {k:['school','grades','studying','study','sat','tests','test','academics','exams','homework'],d:2},
+          {k:['leading','leadership','leader','organizing','planning','running things'],d:2},
+          {k:['singing','dancing','memory','roasting','cooking','driving','sleeping','math','reading','writing'],d:2} ] },
 
-    { q:'Name a word that has been used far too seriously between us.',
+    { q:'What\u2019s a serious word we use that has no meaning?',
       best:'Convoluted.',
-      a:[ {k:['convoluted','convulated','convaluted'],d:3,
-            m:'CONVOLUTED. There it is. Instantly the trench.'},
-          {k:['big words','vocabulary','sat words','fancy words','complicated','confusing','random words'],d:2,
-            m:'Right family. One word in particular.'} ] },
+      a:[ {k:['convoluted','convulated','convaluted'],d:3},
+          {k:['big words','vocabulary','sat words','fancy words','complicated','confusing','random words'],d:2} ] },
 
     { q:'Name a fictional man you would leave me for, no hesitation.',
       best:'James, from Maxton Hall.',
-      a:[ {k:['james','beaufort','james beaufort','maxton','maxton hall','maxon'],d:3,
-            m:'James. From Maxton Hall. I am right here.'},
-          {k:['book boyfriend','fictional guy','a character','someone fictional','an actor','actor'],d:2,
-            m:'Be braver. You know his name.'} ] },
+      a:[ {k:['james','beaufort','james beaufort','maxton','maxton hall','maxon'],d:3},
+          {k:['book boyfriend','fictional guy','a character','someone fictional','an actor','actor'],d:2} ] },
 
     { q:'Name the best genre of music (for you).',
       best:'Mongolian phonk.',
-      a:[ {k:['mongolian phonk','mongolian','phonk','throat singing'],d:3,
-            m:'Mongolian phonk. Full trench.'},
+      a:[ {k:['mongolian phonk','mongolian','phonk','throat singing'],d:3},
           {k:['rap','hip hop','hiphop','drill','trap','r&b','rnb','r and b','pop','kpop','k pop','edm',
               'house','techno','afrobeats','afrobeat','country','rock','indie','classical','jazz','lofi',
               'lo fi','bollywood','desi','punjabi','tamil','telugu','hindi','sad songs','slowed','reverb',
-              'metal','alt','alternative','soul','funk','disco','reggaeton','amapiano'],d:2,
-            m:'Respectable. There is a stranger answer and you know it.'} ] },
+              'metal','alt','alternative','soul','funk','disco','reggaeton','amapiano'],d:2} ] },
 
     { q:'Name something you have tried to make me do on camera.',
       best:'The Brazilian TikTok dance.',
-      a:[ {k:['brazilian tiktok dance','brazilian dance','brazilian','tiktok dance','tik tok dance','brazil'],d:3,
-            m:'The Brazilian TikTok dance. I will never recover.'},
+      a:[ {k:['brazilian tiktok dance','brazilian dance','brazilian','tiktok dance','tik tok dance','brazil'],d:3},
           {k:['dance','dancing','trend','tiktok','tik tok','reel','reels','video','pose','lip sync',
-              'challenge','edit','photo','picture','selfie'],d:2,
-            m:'Close. Be more specific. You know the one.'} ] },
+              'challenge','edit','photo','picture','selfie'],d:2} ] },
 
     { q:'Name the one category where I am objectively superior.',
       best:'Biceps.',
-      a:[ {k:['biceps','bicep','arms','arm','muscles','muscle','gym','lifting','strength','buff','strong'],d:3,
-            m:'Biceps. Finally. In writing.'},
-          {k:['height','tall','driving','eating','sleeping','nothing','none','not much'],d:2,
-            m:'Generous of you. There is a specific word though.'} ] },
+      a:[ {k:['biceps','bicep','arms','arm','muscles','muscle','gym','lifting','strength','buff','strong'],d:3},
+          {k:['height','tall','driving','eating','sleeping','nothing','none','not much'],d:2} ] },
 
     { q:'Name what the two of us are, factually, the best in the world at.',
       best:'Being a duo.',
-      a:[ {k:['duo','best duo','being a duo','best duo in the world','partners','team','teamwork'],d:3,
-            m:'Best duo in the world. Factual.'},
-          {k:['us','chaos','friends','talking','arguing','laughing','hanging out','everything','yapping'],d:2,
-            m:'Right idea. There is one word for it.'} ] }
+      a:[ {k:['duo','best duo','being a duo','best duo in the world','partners','team','teamwork'],d:3},
+          {k:['us','chaos','friends','talking','arguing','laughing','hanging out','everything','yapping'],d:2} ] }
   ];
 
   var EGG = ['middle finger','ijbu','the finger'];
@@ -262,7 +244,7 @@ App.games.krillion = function (root) {
     points += d;
     updateDepth();
     logRow(answerText || '(let it go)', d);
-    fb.innerHTML = msg;
+    fb.innerHTML = msg || '';
     fb.classList.toggle('deep', d >= 3);
     go.textContent = (i === PROMPTS.length - 1) ? 'SURFACE' : 'NEXT \u2192';
     skip.style.display = 'none';
@@ -295,14 +277,14 @@ App.games.krillion = function (root) {
     tries++;
     if (tries >= 2) {
       /* never let her get stuck: the second answer always counts for something */
-      advance(raw, 1, 'Not the one I had in mind, but the ocean takes it.');
+      advance(raw, 1, '');
       return;
     }
     bubbles(3);
     var card = root.querySelector('.card-q');
     card.classList.add('shake');
     setTimeout(function () { card.classList.remove('shake'); }, 560);
-    fb.innerHTML = 'The current carries that one back up. One more try \u2014 anything counts.';
+    fb.innerHTML = 'Try again. Anything counts.';
     ans.select();
   }
 
@@ -311,17 +293,13 @@ App.games.krillion = function (root) {
   });
 
   function finish() {
-    var line = points >= 20 ? 'You hit the trench. Every answer was one only you could have given.'
-             : points >= 15 ? 'Deep enough that it is unmistakably you down there.'
-             : 'You surfaced with ' + (points * 254) + ' metres behind you.';
 
     var html = '<div class="recap">' +
       '<div class="backrow" style="position:static;margin-bottom:12px">' +
         '<button class="back" data-back>\u2190 Board</button></div>' +
       '<p class="eyebrow" style="color:#5fb6dd;text-align:center">Final depth \u00B7 ' +
         (points * 254) + 'm \u00B7 ' + zoneName(points) + '</p>' +
-      '<p class="recapline">' + line + '</p>' +
-      '<p class="eyebrow" style="color:#5fb6dd;margin:22px 0 10px">The answers I was fishing for</p>' +
+            '<p class="eyebrow" style="color:#5fb6dd;margin:22px 0 10px">The answers</p>' +
       '<ul class="recaplist">';
     PROMPTS.forEach(function (p) {
       html += '<li><span class="rq"></span><span class="ra"></span></li>';
@@ -339,7 +317,7 @@ App.games.krillion = function (root) {
     });
 
     root.querySelector('#k-done').addEventListener('click', function () {
-      App.unlock('krillion', line);
+      App.unlock('krillion', '');
     });
     window.scrollTo(0, 0);
   }

@@ -1,6 +1,6 @@
 /* ---- The Question :: shell, router and progress ----
    Progress is deliberately held in memory only. Refreshing the page starts
-   the whole thing over from game one — that is why the six games are views
+   the whole thing over from game one, which is why the six games are views
    in one document rather than six separate pages. */
 (function (global) {
 
@@ -104,7 +104,7 @@
         el.innerHTML =
           '<div class="num">' + (isDone ? '\u2713' : (isOpen ? s.n : '\uD83D\uDD12')) + '</div>' +
           '<div class="meta"><div class="nm">' + s.name + '</div>' +
-          '<div class="ds">' + (isDone ? 'Done \u2014 unlocked \u201C' + s.frag + '\u201D'
+          '<div class="ds">' + (isDone ? 'Unlocked \u201C' + s.frag + '\u201D'
                : (isOpen ? s.desc : 'Finish game ' + (s.n - 1) + ' first')) + '</div></div>' +
           '<div class="arrow">' + (isOpen ? '\u2192' : '') + '</div>';
         if (isOpen) el.addEventListener('click', function () { App.show(s.id); });
@@ -158,7 +158,7 @@
         '<div class="card">' +
           '<div class="label">Word ' + s.n + ' of 5 unlocked</div>' +
           '<div class="word">' + s.frag + '</div>' +
-          '<p class="note">' + (note || '') + '</p>' +
+          (note ? '<p class="note">' + note + '</p>' : '') +
           '<div class="btn-row" style="justify-content:center">' +
             '<button class="btn primary" data-go="hub">Back to the board</button>' +
             (nx ? '<button class="btn ghost" data-go="' + nx.id + '">Next: ' + nx.name + '</button>' : '') +

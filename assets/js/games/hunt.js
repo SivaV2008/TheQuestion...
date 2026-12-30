@@ -8,13 +8,6 @@ App.games.hunt = function (root) {
   var TARGETS = DATA.targets;
   var BONUS = {}; DATA.bonus.forEach(function (w) { BONUS[w] = 1; });
 
-  var NOTE = {
-    SAMMY: 'SAMMY. Of course it was in there.',
-    ACED:  'ACED. Did fantastic on the SAT.',
-    BEST:  'BEST. Not up for debate.',
-    GOAT:  'GOAT. You, obviously.'
-  };
-
   root.innerHTML =
     '<div class="wrap hunt">' +
       '<div class="topbar">' +
@@ -23,7 +16,7 @@ App.games.hunt = function (root) {
       '</div>' +
       '<p class="eyebrow">Letter Chase</p>' +
       '<h1 class="title">Trace the words.</h1>' +
-      '<p class="clue">Four of them are hiding in there. All four are about you.</p>' +
+      '<p class="clue">Find the four.</p>' +
       '<div class="hud">' +
         '<div class="box"><div class="lbl">Time</div><div class="val" id="h-time">90</div></div>' +
         '<div class="box"><div class="lbl">Found</div><div class="val" id="h-count">0 / 4</div></div>' +
@@ -158,7 +151,7 @@ App.games.hunt = function (root) {
         gotTargets++;
         countEl.textContent = gotTargets + ' / 4';
         paintTargets();
-        App.toast(NOTE[w] || w, 2400);
+        App.toast(w, 1600);
         App.buzz([14, 50, 14]);
         if (gotTargets === TARGETS.length) setTimeout(function () { finish(true); }, 700);
       } else {
@@ -228,20 +221,17 @@ App.games.hunt = function (root) {
         '<div class="recap hunt-recap">' +
         '<p class="eyebrow" style="text-align:center">' + score + ' points \u00B7 ' +
           gotTargets + ' of 4 found</p>' +
-        '<p class="recapline"></p>' +
-        '<p class="eyebrow" style="margin:22px 0 10px">The four that were hiding in there</p>' +
+                '<p class="eyebrow" style="margin:22px 0 10px">The four</p>' +
         '<ul class="recaplist">';
-      TARGETS.forEach(function () { html += '<li><span class="ra"></span><span class="rq"></span></li>'; });
+      TARGETS.forEach(function () { html += '<li><span class="ra"></span></li>'; });
       html += '</ul><div class="btn-row" style="justify-content:center">' +
               '<button class="btn primary" id="h-done">Keep going \u2192</button></div></div></div>';
       root.innerHTML = html;
-      root.querySelector('.recapline').textContent = note;
       var items = root.querySelectorAll('.recaplist li');
       TARGETS.forEach(function (w, n) {
         items[n].querySelector('.ra').textContent = w;
-        items[n].querySelector('.rq').textContent = NOTE[w] || '';
       });
-      root.querySelector('#h-done').addEventListener('click', function () { App.unlock('hunt', note); });
+      root.querySelector('#h-done').addEventListener('click', function () { App.unlock('hunt', ''); });
       window.scrollTo(0, 0);
     }, 600);
   }
