@@ -70,7 +70,10 @@ App.games.krillion = function (root) {
           '<path d="M24 44 h72 l-10 10 h-52 z" fill="#0d1620"/>' +
         '</svg>' +
       '</div>' +
+      '<div class="rays"></div>' +
       '<div class="shoal" id="k-shoal"></div>' +
+      '<div class="snow" id="k-snow"></div>' +
+      '<div class="flash" id="k-flash"></div>' +
       '<div class="gauge" id="k-gauge"></div>' +
       '<div class="diver" id="k-diver">' +
         '<svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true">' +
@@ -125,7 +128,9 @@ App.games.krillion = function (root) {
       go = root.querySelector('#k-go'), skip = root.querySelector('#k-skip'),
       diver = root.querySelector('#k-diver'), dive = root.querySelector('#k-dive'),
       scoreEl = root.querySelector('#k-score'), pips = root.querySelector('#k-pips'),
-      gauge = root.querySelector('#k-gauge'), shoal = root.querySelector('#k-shoal');
+      gauge = root.querySelector('#k-gauge'), shoal = root.querySelector('#k-shoal'),
+      snow = root.querySelector('#k-snow'), flash = root.querySelector('#k-flash'),
+      card = root.querySelector('#k-card');
 
   /* depth ticks down the right edge */
   for (var t = 0; t <= 10; t++) {
@@ -147,6 +152,19 @@ App.games.krillion = function (root) {
     fish.style.width = fw + 'px';
     fish.style.height = (fw * 0.42) + 'px';
     shoal.appendChild(fish);
+  }
+
+  /* marine snow: the specks that make deep water read as deep */
+  for (var fl = 0; fl < 40; fl++) {
+    var flake = document.createElement('i');
+    var z = 1.2 + Math.random() * 2.8;
+    flake.className = 'flake';
+    flake.style.left = (Math.random() * 100).toFixed(2) + '%';
+    flake.style.width = flake.style.height = z.toFixed(1) + 'px';
+    flake.style.opacity = (0.14 + Math.random() * 0.42).toFixed(2);
+    flake.style.animationDuration = (9 + Math.random() * 15).toFixed(1) + 's';
+    flake.style.animationDelay = (-Math.random() * 24).toFixed(1) + 's';
+    snow.appendChild(flake);
   }
 
   /* one pip per prompt */
@@ -207,6 +225,9 @@ App.games.krillion = function (root) {
     qtext.classList.remove('swap');
     void qtext.offsetWidth;
     qtext.classList.add('swap');
+    card.classList.remove('swapin');
+    void card.offsetWidth;
+    card.classList.add('swapin');
     ans.value = '';
     fb.textContent = '';
     fb.className = 'fb plain';
@@ -225,6 +246,9 @@ App.games.krillion = function (root) {
     scoreEl.textContent = points * 100;
 
     var el = root.querySelector('#k-depth');
+    [el, scoreEl].forEach(function (n) {
+      n.classList.remove('tick'); void n.offsetWidth; n.classList.add('tick');
+    });
     var target = Math.round(points * 254);
     var from = parseInt(el.textContent, 10) || 0;
     var t0 = performance.now();
@@ -235,6 +259,21 @@ App.games.krillion = function (root) {
       if (k < 1) requestAnimationFrame(tick);
     })(t0);
     bubbles(5);
+  }
+
+  /* the dive itself: the sub noses down, and a trench find lights the water */
+  function lunge(d) {
+    diver.classList.remove('diving'); void diver.offsetWidth;
+    diver.classList.add('diving');
+    bubbles(d >= 3 ? 16 : d >= 2 ? 10 : 6);
+    if (d >= 3) {
+      flash.classList.remove('go'); void flash.offsetWidth;
+      flash.classList.add('go');
+      dive.classList.remove('jolt'); void dive.offsetWidth;
+      dive.classList.add('jolt');
+    }
+    var pip = pips.children[i];
+    if (pip) { pip.classList.remove('just'); void pip.offsetWidth; pip.classList.add('just'); }
   }
 
   var answered = [];
@@ -255,6 +294,7 @@ App.games.krillion = function (root) {
     busy = true;
     points += d;
     updateDepth();
+    lunge(d);
     logRow(answerText || '(let it go)', d);
     fb.className = 'fb';
     fb.innerHTML =

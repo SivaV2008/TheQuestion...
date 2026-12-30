@@ -702,7 +702,7 @@ body{background:#f0a2b8}
 
 /* and the last line of the whole thing */
 .final p.iloveyou{
-  margin-top:28px;font-size:clamp(18px,5.2vw,24px);font-weight:700;
+  margin-top:30px;font-size:clamp(26px,8.4vw,40px);font-weight:700;line-height:1.15;
   color:#be2347;letter-spacing:-.01em;
   animation:loveIn 1s 1.05s cubic-bezier(.2,1.2,.35,1) both,
             beat 2.8s 2.2s ease-in-out infinite
@@ -748,3 +748,91 @@ body{background:#f0a2b8}
   animation:tierIn .46s .12s cubic-bezier(.2,1.45,.4,1) both
 }
 .fbnote{flex:0 0 100%;font-family:var(--font);font-size:13.5px;color:#cbe9f7}
+
+/* ================================================================
+   More life in the water.
+   ================================================================ */
+
+/* light shafts near the surface, gone by the time it gets dark */
+.rays{
+  position:absolute;left:0;right:0;top:0;height:62%;z-index:2;
+  pointer-events:none;overflow:hidden;
+  opacity:calc(1 - var(--d) * 2.1);transition:opacity 1.1s ease
+}
+.rays::before,.rays::after{
+  content:'';position:absolute;top:-25%;height:165%;
+  background:linear-gradient(180deg,rgba(205,245,255,.22),transparent 76%);
+  filter:blur(8px)
+}
+.rays::before{left:21%;width:54px;transform:rotate(8deg);animation:rayPulse 8s ease-in-out infinite}
+.rays::after{left:66%;width:34px;transform:rotate(-6deg);animation:rayPulse 11.5s 1.2s ease-in-out infinite}
+@keyframes rayPulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* marine snow: specks drifting down past you the whole way */
+.snow{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.flake{
+  position:absolute;top:-5%;border-radius:50%;background:#dcf3ff;
+  animation-name:drift;animation-timing-function:linear;animation-iteration-count:infinite
+}
+@keyframes drift{
+  from{transform:translateY(-5vh) translateX(0)}
+  to{transform:translateY(108vh) translateX(22px)}
+}
+
+/* the sub noses down on every dive */
+.diver.diving svg{animation:lunge .95s cubic-bezier(.3,0,.2,1)}
+@keyframes lunge{
+  0%{transform:rotate(0) translateY(0)}
+  22%{transform:rotate(18deg) translateY(7px)}
+  55%{transform:rotate(-5deg) translateY(-2px)}
+  100%{transform:rotate(0) translateY(0)}
+}
+
+/* a trench find lights the water and knocks the camera */
+.flash{
+  position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0;
+  background:radial-gradient(62% 44% at 50% 56%,rgba(255,216,134,.52),transparent 72%)
+}
+.flash.go{animation:flashGo .95s ease-out}
+@keyframes flashGo{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
+.dive.jolt{animation:jolt .6s}
+@keyframes jolt{
+  12%{transform:translateY(-3px)}32%{transform:translateY(5px)}
+  54%{transform:translateY(-6px)}76%{transform:translateY(3px)}
+  100%{transform:translateY(0)}
+}
+
+/* the readouts kick when they move */
+.dhud .hudbox b.tick{animation:numPop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes numPop{
+  0%{transform:scale(1)}
+  38%{transform:scale(1.26);text-shadow:0 0 18px currentColor}
+  100%{transform:scale(1)}
+}
+
+/* the pip you just filled pops */
+.pips .pip.just{animation:pipPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pipPop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.55);box-shadow:0 0 14px #7fe3ff}
+  100%{transform:scale(1)}
+}
+
+/* the depth marker breathes on the gauge */
+.gauge::after{animation:markPulse 2.1s ease-in-out infinite}
+@keyframes markPulse{
+  0%,100%{box-shadow:0 0 10px #ff5d73;opacity:.85}
+  50%{box-shadow:0 0 22px #ff5d73;opacity:1}
+}
+
+/* each new prompt rides in (keeping the centring transform) */
+.qcard.swapin{animation:cardIn .55s cubic-bezier(.2,1.1,.3,1)}
+@keyframes cardIn{
+  from{opacity:0;transform:translateX(-50%) translateY(22px) scale(.95)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+}
+
+/* the input and the dive button */
+.answerbar input{transition:border-color .2s,box-shadow .2s}
+.answerbar button{transition:transform .12s,filter .18s}
+.answerbar button:hover{filter:brightness(1.08)}
