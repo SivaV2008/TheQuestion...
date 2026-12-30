@@ -636,7 +636,8 @@ body{background:#f0a2b8}
 .recaplist li{background:#fff;border-color:rgba(122,20,52,.14)}
 .recaplist .rq{color:#8a4055}
 .recaplist .ra{color:#be2347}
-.hunt-recap .recaplist .ra{font-family:var(--mono);letter-spacing:.2em}
+.hunt-recap .recaplist .ra{font-family:var(--mono);letter-spacing:.2em;font-size:16px}
+.hunt-recap .recaplist .rq{font-size:13.5px;line-height:1.5;color:#5a1a2c}
 
 /* ================================================================
    Text motion. Headings type themselves in a letter at a time,

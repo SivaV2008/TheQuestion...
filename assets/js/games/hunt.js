@@ -6,6 +6,13 @@ App.games.hunt = function (root) {
   var ROWS = DATA.rows, COLS = DATA.cols;
   var letters = DATA.grid.map(function (r) { return r.split(''); });
   var TARGETS = DATA.targets;
+
+  var WHY = {
+    SAMMY: 'Ofc I had to add your name Princess',
+    ACED:  'Because you succeed in everything you put your mind to',
+    BEST:  'Because You literally are the best human on the planet (and universe)',
+    GOAT:  'Because you are my goat (hehe)'
+  };
   var BONUS = {}; DATA.bonus.forEach(function (w) { BONUS[w] = 1; });
 
   root.innerHTML =
@@ -223,13 +230,14 @@ App.games.hunt = function (root) {
           gotTargets + ' of 4 found</p>' +
                 '<p class="eyebrow" style="margin:22px 0 10px">The four</p>' +
         '<ul class="recaplist">';
-      TARGETS.forEach(function () { html += '<li><span class="ra"></span></li>'; });
+      TARGETS.forEach(function () { html += '<li><span class="ra"></span><span class="rq"></span></li>'; });
       html += '</ul><div class="btn-row" style="justify-content:center">' +
               '<button class="btn primary" id="h-done">Keep going \u2192</button></div></div></div>';
       root.innerHTML = html;
       var items = root.querySelectorAll('.recaplist li');
       TARGETS.forEach(function (w, n) {
         items[n].querySelector('.ra').textContent = w;
+        items[n].querySelector('.rq').textContent = WHY[w] || '';
       });
       root.querySelector('#h-done').addEventListener('click', function () { App.unlock('hunt', ''); });
       window.scrollTo(0, 0);
