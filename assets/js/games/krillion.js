@@ -36,9 +36,9 @@ App.games.krillion = function (root) {
             m:'Be braver. You know his name.'} ] },
 
     { q:'Name the best genre of music (for you).',
-      best:'Mongolian phonk. No notes.',
+      best:'Mongolian phonk.',
       a:[ {k:['mongolian phonk','mongolian','phonk','throat singing'],d:3,
-            m:'Mongolian phonk. Full trench. No notes.'},
+            m:'Mongolian phonk. Full trench.'},
           {k:['rap','hip hop','hiphop','drill','trap','r&b','rnb','r and b','pop','kpop','k pop','edm',
               'house','techno','afrobeats','afrobeat','country','rock','indie','classical','jazz','lofi',
               'lo fi','bollywood','desi','punjabi','tamil','telugu','hindi','sad songs','slowed','reverb',
@@ -54,16 +54,16 @@ App.games.krillion = function (root) {
             m:'Close. Be more specific. You know the one.'} ] },
 
     { q:'Name the one category where I am objectively superior.',
-      best:'Biceps. Settled forever.',
+      best:'Biceps.',
       a:[ {k:['biceps','bicep','arms','arm','muscles','muscle','gym','lifting','strength','buff','strong'],d:3,
-            m:'Biceps. Finally. Settled forever, in writing.'},
+            m:'Biceps. Finally. In writing.'},
           {k:['height','tall','driving','eating','sleeping','nothing','none','not much'],d:2,
             m:'Generous of you. There is a specific word though.'} ] },
 
     { q:'Name what the two of us are, factually, the best in the world at.',
-      best:'Being a duo. Undisputed.',
+      best:'Being a duo.',
       a:[ {k:['duo','best duo','being a duo','best duo in the world','partners','team','teamwork'],d:3,
-            m:'Best duo in the world. Factual. Undisputed.'},
+            m:'Best duo in the world. Factual.'},
           {k:['us','chaos','friends','talking','arguing','laughing','hanging out','everything','yapping'],d:2,
             m:'Right idea. There is one word for it.'} ] }
   ];
@@ -75,59 +75,103 @@ App.games.krillion = function (root) {
   ];
 
   root.innerHTML =
-    '<div class="wrap">' +
-      '<div class="topbar">' +
-        '<button class="back" data-back>\u2190 Board</button>' +
-        '<div class="chip">Game 3 of 6</div>' +
+    '<div class="dive" id="k-dive">' +
+      '<div class="ocean" id="k-ocean"></div>' +
+      '<div class="surface" id="k-surface">' +
+        '<svg class="boat" viewBox="0 0 120 60" aria-hidden="true">' +
+          '<rect x="54" y="6" width="3" height="26" fill="#1d2b3a"/>' +
+          '<path d="M57 8 h18 l-6 6 l6 6 h-18 z" fill="#ff5d73"/>' +
+          '<path d="M30 34 h58 l-6 10 h-46 z" fill="#16222f"/>' +
+          '<rect x="46" y="24" width="22" height="10" fill="#16222f"/>' +
+          '<rect x="50" y="27" width="5" height="5" fill="#7fe3ff"/>' +
+          '<rect x="59" y="27" width="5" height="5" fill="#7fe3ff"/>' +
+          '<path d="M24 44 h72 l-10 10 h-52 z" fill="#0d1620"/>' +
+        '</svg>' +
       '</div>' +
-      '<p class="eyebrow" style="color:#5fb6dd">The Daily Dive</p>' +
-      '<h1 class="title">Seven prompts.</h1>' +
-      '<p class="clue">Obvious answers float. The ones only you would say sink you deeper.</p>' +
-      '<div class="dive">' +
-        '<div>' +
-          '<div class="column" id="k-column">' +
-            '<div class="sub" id="k-sub" style="top:8%">' +
-              '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">' +
-                '<ellipse cx="15" cy="17" rx="11" ry="6.4" fill="#7fe3ff"/>' +
-                '<ellipse cx="15" cy="17" rx="11" ry="6.4" fill="none" stroke="#d9f6ff" stroke-width="1"/>' +
-                '<circle cx="12" cy="17" r="2.4" fill="#06243c"/>' +
-                '<path d="M13 11.2 h4 v-3 h-4 z" fill="#7fe3ff" stroke="#d9f6ff" stroke-width="1"/>' +
-                '<path d="M26 17 l5 -3.6 v7.2 z" fill="#4fc4e8"/>' +
-              '</svg>' +
-            '</div>' +
-          '</div>' +
-          '<div class="depthbox">' +
-            '<div class="depthnum" id="k-depth">0m</div>' +
-            '<div class="zonename" id="k-zone">Surface</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="card-q">' +
-          '<div class="qnum" id="k-num">Prompt 1 / 7</div>' +
-          '<div class="qtext" id="k-q"></div>' +
-          '<input type="text" id="k-ans" autocomplete="off" autocapitalize="off" autocorrect="off" ' +
-                 'spellcheck="false" placeholder="type an answer\u2026">' +
-          '<p class="fb" id="k-fb"></p>' +
-          '<div class="btn-row" style="margin-top:4px">' +
-            '<button class="btn primary" id="k-go" style="flex:1">Dive</button>' +
-            '<button class="btn ghost" id="k-skip" style="display:none">Give up on this one</button>' +
-          '</div>' +
+      '<div class="shoal" id="k-shoal"></div>' +
+      '<div class="gauge" id="k-gauge"></div>' +
+      '<div class="diver" id="k-diver">' +
+        '<svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true">' +
+          '<ellipse cx="20" cy="17" rx="13" ry="7.6" fill="#8fe8ff"/>' +
+          '<ellipse cx="20" cy="17" rx="13" ry="7.6" fill="none" stroke="#e4faff" stroke-width="1.4"/>' +
+          '<circle cx="15" cy="17" r="3" fill="#06243c"/>' +
+          '<circle cx="14" cy="16" r="1" fill="#bdefff"/>' +
+          '<path d="M17 9.4 h6 v-4 h-6 z" fill="#8fe8ff" stroke="#e4faff" stroke-width="1.2"/>' +
+          '<path d="M33 17 l7 -5 v10 z" fill="#4fc4e8"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="scan"></div>' +
+
+      '<div class="dhud">' +
+        '<div class="hudbox"><span>DEPTH</span><b id="k-depth">0m</b></div>' +
+        '<div class="pipwrap"><div class="pips" id="k-pips"></div>' +
+          '<div class="piplbl" id="k-num">PROMPT 1 OF 7</div></div>' +
+        '<div class="hudbox score"><span>SCORE</span><b id="k-score">0</b></div>' +
+      '</div>' +
+
+      '<div class="qcard" id="k-card">' +
+        '<div class="qtag">THE DAILY DIVE</div>' +
+        '<h2 class="qtext" id="k-q"></h2>' +
+        '<div class="qhint">\u25BC rarer answers sink deeper \u25BC</div>' +
+      '</div>' +
+
+      '<p class="fb" id="k-fb"></p>' +
+
+      '<div class="answerbar">' +
+        '<input type="text" id="k-ans" autocomplete="off" autocapitalize="off" autocorrect="off" ' +
+               'spellcheck="false" placeholder="type one answer\u2026">' +
+        '<button id="k-go">DIVE</button>' +
+      '</div>' +
+      '<div class="btn-row" style="justify-content:center;margin-top:10px">' +
+        '<button class="btn ghost" id="k-skip" style="display:none">skip this one</button>' +
+      '</div>' +
+
+      '<div class="startveil" id="k-start">' +
+        '<div class="startinner">' +
+          '<div class="bigtitle">THE DAILY DIVE</div>' +
+          '<div class="subtitle">7 prompts \u00B7 rarer answers sink deeper</div>' +
+          '<button class="descend" id="k-begin">\u25BC BEGIN DESCENT \u25BC</button>' +
         '</div>' +
       '</div>' +
-      '<div class="log" id="k-log"></div>' +
+
+      '<div class="backrow"><button class="back" data-back>\u2190 Board</button></div>' +
     '</div>';
 
   var i = 0, points = 0, tries = 0, busy = false, dead = false;
   var num = root.querySelector('#k-num'), qtext = root.querySelector('#k-q'),
       ans = root.querySelector('#k-ans'), fb = root.querySelector('#k-fb'),
       go = root.querySelector('#k-go'), skip = root.querySelector('#k-skip'),
-      sub = root.querySelector('#k-sub'), log = root.querySelector('#k-log'),
-      column = root.querySelector('#k-column');
+      diver = root.querySelector('#k-diver'), dive = root.querySelector('#k-dive'),
+      scoreEl = root.querySelector('#k-score'), pips = root.querySelector('#k-pips'),
+      gauge = root.querySelector('#k-gauge'), shoal = root.querySelector('#k-shoal');
 
-  for (var z = 1; z < 6; z++) {
-    var l = document.createElement('div');
-    l.className = 'zoneline';
-    l.style.top = (z * 16.5) + '%';
-    column.appendChild(l);
+  /* depth ticks down the right edge */
+  for (var t = 0; t <= 10; t++) {
+    var tk = document.createElement('div');
+    tk.className = 'tick' + (t % 2 ? ' minor' : '');
+    tk.style.top = (t * 10) + '%';
+    if (t % 2 === 0) tk.setAttribute('data-m', '-' + (t * 600) + 'm');
+    gauge.appendChild(tk);
+  }
+
+  /* drifting fish */
+  for (var f = 0; f < 14; f++) {
+    var fish = document.createElement('div');
+    fish.className = 'fish' + (Math.random() < 0.5 ? ' rev' : '');
+    fish.style.top = (12 + Math.random() * 78) + '%';
+    fish.style.animationDuration = (14 + Math.random() * 20) + 's';
+    fish.style.animationDelay = (-Math.random() * 28) + 's';
+    var fw = 14 + Math.random() * 20;
+    fish.style.width = fw + 'px';
+    fish.style.height = (fw * 0.42) + 'px';
+    shoal.appendChild(fish);
+  }
+
+  /* one pip per prompt */
+  for (var pz = 0; pz < PROMPTS.length; pz++) {
+    var pip = document.createElement('span');
+    pip.className = 'pip';
+    pips.appendChild(pip);
   }
 
   function norm(s) {
@@ -158,21 +202,25 @@ App.games.krillion = function (root) {
         setTimeout(function () {
           if (dead) return;
           var el = document.createElement('div');
-          var size = 3 + Math.random() * 6;
+          var size = 3 + Math.random() * 7;
           el.className = 'bubble';
           el.style.width = el.style.height = size + 'px';
-          el.style.left = (18 + Math.random() * 64) + '%';
-          el.style.top = (parseFloat(sub.style.top) + 3) + '%';
-          el.style.animationDuration = (1.4 + Math.random() * 1.4) + 's';
-          column.appendChild(el);
-          setTimeout(function () { el.remove(); }, 3000);
+          el.style.left = (46 + Math.random() * 8) + '%';
+          el.style.top = (parseFloat(diver.style.top || '14') + 1) + '%';
+          el.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+          dive.appendChild(el);
+          setTimeout(function () { el.remove(); }, 3200);
         }, b * 110);
       })(b);
     }
   }
 
   function render() {
-    num.textContent = 'Prompt ' + (i + 1) + ' / 7';
+    num.textContent = 'PROMPT ' + (i + 1) + ' OF ' + PROMPTS.length;
+    for (var n = 0; n < pips.children.length; n++) {
+      pips.children[n].classList.toggle('on', n < i);
+      pips.children[n].classList.toggle('now', n === i);
+    }
     qtext.textContent = PROMPTS[i].q;
     qtext.classList.remove('swap');
     void qtext.offsetWidth;
@@ -182,16 +230,19 @@ App.games.krillion = function (root) {
     fb.classList.remove('deep');
     tries = 0;
     skip.style.display = 'none';
-    go.textContent = 'Dive';
+    go.textContent = 'DIVE';
     try { ans.focus({ preventScroll: true }); } catch (e) {}
   }
 
   function updateDepth() {
-    var pct = 8 + Math.min(points, 21) / 21 * 84;
-    sub.style.top = pct + '%';
-    root.querySelector('#k-zone').textContent = zoneName(points);
-    var target = Math.round(points * 254);
+    var frac = Math.min(points, 21) / 21;
+    dive.style.setProperty('--d', frac.toFixed(3));
+    diver.style.top = (13 + frac * 62) + '%';
+    root.querySelector('#k-depth').textContent = Math.round(points * 254) + 'm';
+    scoreEl.textContent = points * 100;
+
     var el = root.querySelector('#k-depth');
+    var target = Math.round(points * 254);
     var from = parseInt(el.textContent, 10) || 0;
     var t0 = performance.now();
     (function tick(now) {
@@ -203,13 +254,8 @@ App.games.krillion = function (root) {
     bubbles(5);
   }
 
-  function logRow(text, d) {
-    var r = document.createElement('div');
-    r.className = 'logrow' + (d >= 3 ? ' deep' : '');
-    r.innerHTML = '<span class="a"></span><span class="d">' + (d * 254) + 'm</span>';
-    r.querySelector('.a').textContent = text;
-    log.appendChild(r);
-  }
+  var answered = [];
+  function logRow(text, d) { answered.push({ a: text, d: d }); }
 
   function advance(answerText, d, msg) {
     busy = true;
@@ -218,7 +264,7 @@ App.games.krillion = function (root) {
     logRow(answerText || '(let it go)', d);
     fb.innerHTML = msg;
     fb.classList.toggle('deep', d >= 3);
-    go.textContent = (i === PROMPTS.length - 1) ? 'Surface' : 'Next prompt \u2192';
+    go.textContent = (i === PROMPTS.length - 1) ? 'SURFACE' : 'NEXT \u2192';
     skip.style.display = 'none';
     if (d >= 3) App.buzz([12, 40, 12]);
 
@@ -270,6 +316,8 @@ App.games.krillion = function (root) {
              : 'You surfaced with ' + (points * 254) + ' metres behind you.';
 
     var html = '<div class="recap">' +
+      '<div class="backrow" style="position:static;margin-bottom:12px">' +
+        '<button class="back" data-back>\u2190 Board</button></div>' +
       '<p class="eyebrow" style="color:#5fb6dd;text-align:center">Final depth \u00B7 ' +
         (points * 254) + 'm \u00B7 ' + zoneName(points) + '</p>' +
       '<p class="recapline">' + line + '</p>' +
@@ -281,10 +329,7 @@ App.games.krillion = function (root) {
     html += '</ul><div class="btn-row" style="justify-content:center">' +
             '<button class="btn primary" id="k-done">Surface \u2192</button></div></div>';
 
-    var dive = root.querySelector('.dive');
-    dive.insertAdjacentHTML('afterend', html);
-    dive.remove();
-    root.querySelector('.log').remove();
+    root.innerHTML = '<div class="wrap">' + html + '</div>';
 
     /* fill as text so nothing in the copy can break the markup */
     var items = root.querySelectorAll('.recaplist li');
@@ -302,6 +347,13 @@ App.games.krillion = function (root) {
   go.onclick = submit;
   ans.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); go.onclick(); }
+  });
+
+  root.querySelector('#k-begin').addEventListener('click', function () {
+    var v = root.querySelector('#k-start');
+    v.classList.add('gone');
+    setTimeout(function () { if (v.parentNode) v.remove(); }, 600);
+    try { ans.focus({ preventScroll: true }); } catch (e) {}
   });
 
   render();

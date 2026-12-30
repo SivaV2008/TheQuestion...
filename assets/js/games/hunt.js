@@ -16,7 +16,7 @@ App.games.hunt = function (root) {
   };
 
   root.innerHTML =
-    '<div class="wrap">' +
+    '<div class="wrap hunt">' +
       '<div class="topbar">' +
         '<button class="back" data-back>\u2190 Board</button>' +
         '<div class="chip">Game 4 of 6</div>' +
@@ -217,13 +217,35 @@ App.games.hunt = function (root) {
     ended = true; running = false;
     clearInterval(timer);
     clearPath();
+    var note = won
+      ? 'All four, with ' + left + ' seconds spare and ' + score + ' points. Showoff.'
+      : 'Time. You still walked off with ' + score + ' points and ' + gotTargets + ' of the four.';
     setTimeout(function () {
       if (dead) return;
-      App.unlock('hunt', won
-        ? 'All four, with ' + left + ' seconds spare and ' + score + ' points. Showoff.'
-        : 'Time. You still walked off with ' + score + ' points and ' + gotTargets + ' of the four.');
-    }, 500);
+      var html = '<div class="wrap">' +
+        '<div class="topbar"><button class="back" data-back>\u2190 Board</button>' +
+        '<span class="chip">Game 4 of 6</span></div>' +
+        '<div class="recap hunt-recap">' +
+        '<p class="eyebrow" style="text-align:center">' + score + ' points \u00B7 ' +
+          gotTargets + ' of 4 found</p>' +
+        '<p class="recapline"></p>' +
+        '<p class="eyebrow" style="margin:22px 0 10px">The four that were hiding in there</p>' +
+        '<ul class="recaplist">';
+      TARGETS.forEach(function () { html += '<li><span class="ra"></span><span class="rq"></span></li>'; });
+      html += '</ul><div class="btn-row" style="justify-content:center">' +
+              '<button class="btn primary" id="h-done">Keep going \u2192</button></div></div></div>';
+      root.innerHTML = html;
+      root.querySelector('.recapline').textContent = note;
+      var items = root.querySelectorAll('.recaplist li');
+      TARGETS.forEach(function (w, n) {
+        items[n].querySelector('.ra').textContent = w;
+        items[n].querySelector('.rq').textContent = NOTE[w] || '';
+      });
+      root.querySelector('#h-done').addEventListener('click', function () { App.unlock('hunt', note); });
+      window.scrollTo(0, 0);
+    }, 600);
   }
+
 
   root.querySelector('#h-begin').addEventListener('click', function () {
     root.querySelector('#h-start').remove();

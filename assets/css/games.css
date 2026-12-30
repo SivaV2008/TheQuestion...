@@ -112,63 +112,158 @@
   .controls .btn{padding:11px 18px;font-size:13.5px}
   .clue{text-align:center;color:var(--muted);font-size:13.5px;margin:0}
 
-/* ====================== The Daily Dive ====================== */
-  body{
-    background:
-      radial-gradient(900px 500px at 50% -8%, #10456b 0%, transparent 60%),
-      linear-gradient(180deg,#06243c 0%,#04121f 42%,#01070e 100%);
-    background-attachment:fixed
+/* ====================== The Daily Dive ======================
+   A full-bleed descent: sky at the top, the light going out as you sink.
+   ============================================================ */
+  .dive{
+    --d:0;
+    position:fixed;inset:0;overflow:hidden;font-family:var(--mono);
+    image-rendering:pixelated
   }
-  .dive{display:grid;grid-template-columns:52px 1fr;gap:16px;margin-top:18px;align-items:stretch}
-  .column{
-    position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(120,200,255,.18);
-    background:linear-gradient(180deg,#1d6a9c 0%,#0d3d61 26%,#06233a 52%,#020d18 78%,#000509 100%);
-    min-height:360px
+  .ocean{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,
+      #cdeefb 0%, #cdeefb 5%, #96d8f0 6.2%, #58b4de 9%,
+      #2b8ec2 15%, #176a9c 26%, #0d4672 40%,
+      #082c4d 55%, #04172b 72%, #010a14 88%, #000406 100%);
+    background-size:100% 560%;
+    background-position:0 calc(var(--d) * 100%);
+    transition:background-position 1.1s cubic-bezier(.4,0,.2,1)
   }
-  .zoneline{position:absolute;left:0;right:0;height:1px;background:rgba(190,235,255,.14)}
-  .sub{
-    position:absolute;left:50%;transform:translate(-50%,-50%);
-    transition:top 1.05s cubic-bezier(.3,.8,.3,1);width:30px;height:30px;z-index:3
+  .surface{
+    position:absolute;left:0;right:0;top:calc(13% - var(--d) * 46%);
+    display:flex;justify-content:center;z-index:3;
+    opacity:calc(1 - var(--d) * 2.6);
+    transition:top 1.1s cubic-bezier(.4,0,.2,1),opacity 1.1s ease
   }
-  .sub svg{display:block;filter:drop-shadow(0 0 10px rgba(130,220,255,.7));animation:hover 3.1s ease-in-out infinite}
-  @keyframes hover{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
-  .bubble{
-    position:absolute;border-radius:50%;background:rgba(190,235,255,.3);
-    border:1px solid rgba(220,245,255,.45);pointer-events:none;animation:rise linear forwards
-  }
-  @keyframes rise{to{transform:translateY(-380px);opacity:0}}
-  .depthbox{text-align:center;margin-top:9px}
-  .depthnum{font-family:var(--mono);font-size:15px;font-weight:700;color:#8fe4ff}
-  .zonename{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#4e86a8;margin-top:2px}
+  .surface .boat{width:132px;height:66px;animation:rock 4.2s ease-in-out infinite}
+  @keyframes rock{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-5px) rotate(1.6deg)}}
 
-  .card-q{
-    border:1px solid rgba(120,200,255,.2);border-radius:14px;padding:17px;
-    background:linear-gradient(180deg,rgba(140,220,255,.07),rgba(10,40,65,.4));
-    display:flex;flex-direction:column;justify-content:center
+  .shoal{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+  .fish{
+    position:absolute;left:-8%;width:22px;height:9px;background:rgba(2,16,28,.5);
+    clip-path:polygon(0 50%,26% 8%,68% 8%,100% 0,86% 50%,100% 100%,68% 92%,26% 92%);
+    animation-name:swim;animation-timing-function:linear;animation-iteration-count:infinite
   }
-  .qnum{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:#58a7cc;text-transform:uppercase}
-  .qtext{font-size:17.5px;font-weight:700;line-height:1.34;margin:11px 0 16px;letter-spacing:-.01em}
-  .qtext.swap{animation:riseIn .45s both}
-  input[type=text]{
-    width:100%;padding:13px 15px;border-radius:11px;font-family:inherit;font-size:15.5px;
-    background:rgba(0,0,0,.34);border:1px solid rgba(140,220,255,.25);color:var(--text);outline:none
+  .fish.rev{transform:scaleX(-1);animation-name:swimback}
+  @keyframes swim{from{left:-8%}to{left:108%}}
+  @keyframes swimback{from{left:108%}to{left:-8%}}
+
+  .gauge{
+    position:absolute;right:0;top:0;bottom:0;width:62px;z-index:4;
+    border-left:2px solid rgba(150,225,255,.22);pointer-events:none
   }
-  input[type=text]:focus{border-color:#63c8ff;box-shadow:0 0 0 3px rgba(99,200,255,.14)}
-  input::placeholder{color:#4a7a95}
-  .fb{font-size:13.2px;line-height:1.55;min-height:40px;margin:11px 0 0;color:#9fd7ef}
-  .fb b{color:#ffd98a}
-  .fb.deep{color:#ffd98a;animation:popIn .45s both}
-  .log{margin-top:18px;display:flex;flex-direction:column;gap:6px}
-  .logrow{
-    display:flex;justify-content:space-between;gap:10px;font-size:12px;
-    padding:8px 11px;border-radius:8px;background:rgba(255,255,255,.04);
-    border:1px solid rgba(255,255,255,.07);animation:riseIn .35s both
+  .tick{position:absolute;right:0;width:16px;height:2px;background:rgba(150,225,255,.3)}
+  .tick.minor{width:8px;opacity:.6}
+  .tick[data-m]::after{
+    content:attr(data-m);position:absolute;right:20px;top:-6px;
+    font-size:8.5px;letter-spacing:.08em;color:rgba(150,225,255,.45);white-space:nowrap
   }
-  .logrow .a{color:#cfe9f6;font-weight:600;text-transform:capitalize;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .logrow .d{font-family:var(--mono);color:#6fd0ff;flex:0 0 auto}
-  .logrow.deep{border-color:rgba(255,196,107,.35);background:rgba(255,196,107,.08)}
-  .logrow.deep .d{color:var(--gold)}
-  .clue{text-align:center;color:#6b9fb8;font-size:13.5px;margin:0}
+  .gauge::after{
+    content:'';position:absolute;left:-4px;right:0;height:3px;background:#ff5d73;
+    top:calc(13% + var(--d) * 62%);box-shadow:0 0 10px #ff5d73;
+    transition:top 1.1s cubic-bezier(.4,0,.2,1)
+  }
+
+  .diver{
+    position:absolute;left:calc(50% - 22px);top:13%;z-index:5;
+    filter:drop-shadow(0 0 16px rgba(140,230,255,.55));
+    transition:top 1.1s cubic-bezier(.4,0,.2,1);animation:bob 3.4s ease-in-out infinite
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .bubble{
+    position:absolute;border-radius:50%;background:rgba(200,245,255,.42);
+    border:1px solid rgba(225,250,255,.65);z-index:5;pointer-events:none;
+    animation:rise linear forwards
+  }
+  @keyframes rise{to{transform:translateY(-170px) translateX(14px);opacity:0}}
+
+  .scan{
+    position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.45;
+    background:repeating-linear-gradient(180deg,rgba(0,0,0,.17) 0 1px,transparent 1px 3px)
+  }
+
+  .dhud{
+    position:absolute;top:0;left:0;right:0;z-index:7;display:flex;
+    justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 12px
+  }
+  .dhud .hudbox{
+    background:rgba(5,20,35,.82);border:2px solid rgba(135,225,255,.28);
+    border-radius:4px;padding:5px 13px;text-align:center;min-width:84px
+  }
+  .dhud .hudbox span{display:block;font-size:8px;letter-spacing:.2em;color:#6fb8d8}
+  .dhud .hudbox b{display:block;font-size:19px;letter-spacing:.03em;color:#7fe3ff;margin-top:1px}
+  .dhud .hudbox.score b{color:#ff5d73}
+  .pipwrap{text-align:center;padding-top:7px;flex:0 0 auto}
+  .pips{display:flex;gap:3px;justify-content:center}
+  .pips .pip{
+    width:14px;height:14px;background:rgba(5,25,45,.75);
+    border:2px solid rgba(135,225,255,.3);border-radius:0
+  }
+  .pips .pip.on{background:#7fe3ff;border-color:#7fe3ff}
+  .pips .pip.now{background:#ff5d73;border-color:#ffa3b0}
+  .piplbl{font-size:7.5px;letter-spacing:.18em;color:#6fb8d8;margin-top:6px}
+
+  .qcard{
+    position:absolute;left:50%;top:25%;transform:translateX(-50%);z-index:6;
+    width:min(560px,90vw);background:rgba(5,20,35,.9);
+    border:2px solid rgba(135,225,255,.2);border-radius:10px;padding:15px 20px 17px;
+    box-shadow:0 20px 55px rgba(0,0,0,.55)
+  }
+  .qtag{font-size:8px;letter-spacing:.24em;color:#ff5d73}
+  .qtext{
+    font-family:var(--font);font-size:clamp(19px,4.8vw,27px);font-weight:700;
+    line-height:1.22;color:#eaf7ff;margin:9px 0 9px
+  }
+  .qtext.swap{animation:popIn .42s both}
+  .qhint{font-size:9px;letter-spacing:.16em;color:#5f9ebb}
+
+  .dive .fb{
+    position:absolute;left:50%;bottom:132px;transform:translateX(-50%);z-index:6;
+    width:min(540px,90vw);text-align:center;font-family:var(--font);
+    font-size:14.5px;line-height:1.55;color:#cbe9f7;margin:0;min-height:22px
+  }
+  .dive .fb.deep{color:var(--gold);font-weight:700}
+
+  .answerbar{
+    position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:7;
+    display:flex;gap:9px;width:min(620px,92vw)
+  }
+  .answerbar input{
+    flex:1;min-width:0;background:rgba(5,20,35,.92);border:2px solid #4fb6dd;
+    color:#eaf7ff;padding:14px 15px;font-family:var(--mono);font-size:15px;
+    border-radius:4px;outline:none
+  }
+  .answerbar input:focus{border-color:#7fe3ff;box-shadow:0 0 0 3px rgba(127,227,255,.18)}
+  .answerbar input::placeholder{color:#4e8aa6}
+  .answerbar button{
+    background:#ff5d73;border:2px solid #ffa3b0;color:#2b0710;font-weight:700;
+    letter-spacing:.14em;padding:0 22px;border-radius:4px;font-size:13.5px;flex:0 0 auto
+  }
+  .answerbar button:active{transform:scale(.97)}
+
+  .dive .backrow{position:absolute;top:64px;left:12px;z-index:7}
+  .dive .back{background:rgba(5,20,35,.75);border-color:rgba(135,225,255,.25);color:#8fc8e2}
+  .dive .btn-row{position:absolute;left:50%;transform:translateX(-50%);bottom:94px;z-index:7;margin:0}
+  .dive .btn.ghost{color:#8fc8e2;border-color:rgba(135,225,255,.3);font-size:13px;padding:9px 18px}
+
+  .startveil{
+    position:absolute;inset:0;z-index:12;display:grid;place-items:center;
+    background:linear-gradient(180deg,#cdeefb 0%,#8ed2ee 38%,#17618f 62%,#04121f 100%);
+    transition:opacity .6s ease
+  }
+  .startveil.gone{opacity:0;pointer-events:none}
+  .startinner{text-align:center;padding:20px}
+  .bigtitle{
+    font-size:clamp(20px,5.6vw,38px);letter-spacing:.3em;font-weight:700;color:#fff;
+    text-shadow:3px 0 0 #ff5d73,-3px 0 0 #7fe3ff
+  }
+  .subtitle{font-size:10.5px;letter-spacing:.22em;color:#e6f6ff;margin-top:16px}
+  .descend{
+    margin-top:32px;background:rgba(5,20,35,.78);border:2px solid #7fe3ff;color:#7fe3ff;
+    font-family:var(--mono);font-weight:700;letter-spacing:.2em;padding:16px 28px;
+    font-size:13px;border-radius:4px;animation:pulseGlow 2.4s infinite
+  }
 
 /* ====================== Letter Chase ====================== */
   .hud{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 10px}
@@ -428,3 +523,117 @@ svg.sv{z-index:1}
 }
 .recaplist .rq{font-size:12.5px;color:#8fc3db;line-height:1.45}
 .recaplist .ra{font-size:14.5px;font-weight:700;color:var(--gold)}
+
+
+/* ================================================================
+   Pink shell. Solid rose page, frosted-white cards, wine ink.
+   The dive keeps its ocean; the puzzle boards sit on white cards.
+   ================================================================ */
+body{background:#f0a2b8}
+
+.panel{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}
+.stage{background:rgba(255,255,255,.46);border-color:rgba(255,255,255,.66)}
+.stage.open:hover{background:rgba(255,255,255,.72);border-color:#fff}
+.stage .num{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.9)}
+.stage.done{border-color:rgba(190,35,71,.42)}
+.stage.done .num{background:#be2347;border-color:#be2347;color:#fff}
+.stage.locked{opacity:.5;filter:none}
+
+.btn{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.88)}
+.btn:hover{background:rgba(255,255,255,.86)}
+.btn.primary{background:#be2347;border-color:#be2347;color:#fff;
+  box-shadow:0 10px 26px rgba(190,35,71,.32)}
+.btn.ghost{background:rgba(255,255,255,.34)}
+.back{background:rgba(255,255,255,.52);border-color:rgba(255,255,255,.76)}
+.back:hover{background:rgba(255,255,255,.78)}
+
+.sentence{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.8)}
+.frag.locked{color:rgba(67,16,31,.32);background:rgba(255,255,255,.38)}
+.frag.open{background:#fff;color:#43101f;box-shadow:0 5px 14px rgba(122,20,52,.16)}
+.frag.final{color:#be2347;background:rgba(255,255,255,.6);border-color:rgba(190,35,71,.42)}
+
+.hero .mark{color:#9c1a38}
+.hero h1 em{background:linear-gradient(135deg,#be2347 10%,#750f2c 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .for{color:#8a4055}
+.steps li{color:#5a1a2c}
+.steps .dot{background:#fff;border-color:rgba(190,35,71,.32);color:#be2347}
+.steps b{color:#43101f}
+.demo span{background:rgba(255,255,255,.55);border-color:rgba(67,16,31,.18)}
+.footnote{color:rgba(67,16,31,.42)}
+.howlink{color:#8a4055;border-bottom-color:rgba(67,16,31,.3)}
+.howlink:hover{color:#43101f}
+
+.veil{background:rgba(240,162,184,.92);backdrop-filter:blur(10px)}
+.veil .word{background:linear-gradient(135deg,#be2347,#750f2c);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.toast{background:#fff;color:#43101f;border-color:#fff;
+  box-shadow:0 12px 28px rgba(122,20,52,.22)}
+
+/* puzzle boards: white cards floating on the pink */
+#view-wordle,#view-connections,#view-strands,#view-question{background:transparent;min-height:0}
+.wrap.puzzle{
+  background:#fff;border-radius:22px;
+  width:min(560px,calc(100% - 20px));margin:14px auto 30px;
+  padding:20px 16px 32px;box-shadow:0 18px 44px rgba(122,20,52,.2)
+}
+.wrap.puzzle .back{background:#fff;border-color:#d3d6da}
+.wrap.puzzle .back:hover{background:#f3f3f3}
+
+/* the reveal: the whole point, so it goes full rose */
+#reveal{background:
+  radial-gradient(760px 480px at 50% 16%, rgba(255,255,255,.5) 0%, transparent 64%),
+  linear-gradient(180deg,#f8c6d5 0%,#f0a2b8 52%,#d9748f 100%)}
+.qline span.hot{background:linear-gradient(135deg,#be2347 12%,#7d0f2b 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#yes{background:#be2347;color:#fff;box-shadow:0 14px 40px rgba(146,19,52,.4)}
+#maybe{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.9);color:#7d3447}
+.final h2{background:linear-gradient(135deg,#be2347,#750f2c);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.final p{color:#5a1a2c}
+
+/* ================================================================
+   Letter Chase: chunky cream tiles on a rose board.
+   ================================================================ */
+.wrap.hunt .hud .box{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}
+.wrap.hunt .hud .val{color:#43101f}
+.wrap.hunt .hud .val.warn{color:#be2347}
+.wrap.hunt .tgt{color:rgba(67,16,31,.45);border-color:rgba(67,16,31,.3);
+  background:rgba(255,255,255,.4)}
+.wrap.hunt .tgt.got{background:#be2347;color:#fff;border-color:#be2347}
+.wrap.hunt .boardwrap{
+  background:#8e1f3d;padding:14px;border-radius:22px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 16px 36px rgba(96,12,36,.34);
+  width:min(360px,90vw)
+}
+.wrap.hunt .hgrid{gap:10px}
+.wrap.hunt .hcell{
+  background:linear-gradient(180deg,#fdf0d9,#f3dcb6);
+  color:#4a2d12;border:0;border-radius:12px;
+  box-shadow:0 3px 0 #cdb183,0 5px 10px rgba(70,8,26,.3);
+  font-size:clamp(23px,7.4vw,31px)
+}
+.wrap.hunt .hcell.on{
+  background:linear-gradient(180deg,#ffd979,#f2b63f);color:#422800;
+  box-shadow:0 2px 0 #c08f23,0 0 0 3px rgba(255,255,255,.55);transform:scale(1.07)
+}
+.wrap.hunt .hcell.good{background:linear-gradient(180deg,#9fe4ae,#62c884);color:#063418;
+  box-shadow:0 3px 0 #3f9c5e}
+.wrap.hunt .hcell.bad{background:linear-gradient(180deg,#ff9aa8,#e4566d);color:#43040f;
+  box-shadow:0 3px 0 #ad2f45}
+.wrap.hunt svg.trail .tl{stroke:rgba(255,230,160,.85)}
+.wrap.hunt .current{color:#fff;text-shadow:0 2px 8px rgba(96,12,36,.5)}
+.wrap.hunt .current.good{color:#7af0a4}
+.wrap.hunt .current.bad{color:#ffb3bf}
+.wrap.hunt .fw{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.8);color:#5a1a2c}
+.wrap.hunt .overlay-start{background:rgba(142,31,61,.93);border-radius:22px;color:#fff}
+.wrap.hunt .overlay-start .title,.wrap.hunt .overlay-start h1{color:#fff}
+
+/* recaps read as a quiet card wherever they land */
+.recap{background:rgba(255,255,255,.58);border-radius:20px;padding:20px 18px 24px;
+  box-shadow:0 16px 40px rgba(122,20,52,.2)}
+.recapline{color:#5a1a2c}
+.recaplist li{background:#fff;border-color:rgba(122,20,52,.14)}
+.recaplist .rq{color:#8a4055}
+.recaplist .ra{color:#be2347}
+.hunt-recap .recaplist .ra{font-family:var(--mono);letter-spacing:.2em}

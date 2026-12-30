@@ -15,7 +15,8 @@ App.games.connections = function (root) {
       note:'Four words that would get us committed in front of anyone else.' },
     { cat:'MIDDLE ___', lvl:3,
       words:['FINGER','SCHOOL','NAME','GROUND'],
-      reveal:{ SCHOOL:'SCHOOL (your friends)', NAME:'NAME (none)' },
+      reveal:{ SCHOOL:'SCHOOL (your friends)', NAME:'NAME (none)',
+               GROUND:'GROUND (because we always compromise)' },
       note:'You know exactly which one of these is the real category. IJBU.' }
   ];
 
