@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04121f">
+<title>The Daily Dive · The Question</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  body{
+    background:
+      radial-gradient(900px 500px at 50% -8%, #10456b 0%, transparent 60%),
+      linear-gradient(180deg,#06243c 0%,#04121f 42%,#01070e 100%);
+    background-attachment:fixed
+  }
+  .dive{display:grid;grid-template-columns:52px 1fr;gap:16px;margin-top:18px;align-items:stretch}
+  .column{
+    position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(120,200,255,.18);
+    background:linear-gradient(180deg,#1d6a9c 0%,#0d3d61 26%,#06233a 52%,#020d18 78%,#000509 100%);
+    min-height:360px
+  }
+  .zoneline{position:absolute;left:0;right:0;height:1px;background:rgba(190,235,255,.14)}
+  .sub{
+    position:absolute;left:50%;transform:translate(-50%,-50%);
+    transition:top 1.05s cubic-bezier(.3,.8,.3,1);width:30px;height:30px;z-index:3
+  }
+  .sub svg{display:block;filter:drop-shadow(0 0 10px rgba(130,220,255,.7));animation:hover 3.1s ease-in-out infinite}
+  @keyframes hover{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+  .bubble{
+    position:absolute;border-radius:50%;background:rgba(190,235,255,.3);
+    border:1px solid rgba(220,245,255,.45);pointer-events:none;animation:rise linear forwards
+  }
+  @keyframes rise{to{transform:translateY(-380px);opacity:0}}
+  .depthbox{text-align:center;margin-top:9px}
+  .depthnum{font-family:var(--mono);font-size:15px;font-weight:700;color:#8fe4ff}
+  .zonename{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#4e86a8;margin-top:2px}
+
+  .card-q{
+    border:1px solid rgba(120,200,255,.2);border-radius:14px;padding:17px;
+    background:linear-gradient(180deg,rgba(140,220,255,.07),rgba(10,40,65,.4));
+    display:flex;flex-direction:column;justify-content:center
+  }
+  .qnum{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:#58a7cc;text-transform:uppercase}
+  .qtext{font-size:17.5px;font-weight:700;line-height:1.34;margin:11px 0 16px;letter-spacing:-.01em}
+  .qtext.swap{animation:riseIn .45s both}
+  input[type=text]{
+    width:100%;padding:13px 15px;border-radius:11px;font-family:inherit;font-size:15.5px;
+    background:rgba(0,0,0,.34);border:1px solid rgba(140,220,255,.25);color:var(--text);outline:none
+  }
+  input[type=text]:focus{border-color:#63c8ff;box-shadow:0 0 0 3px rgba(99,200,255,.14)}
+  input::placeholder{color:#4a7a95}
+  .fb{font-size:13.2px;line-height:1.55;min-height:40px;margin:11px 0 0;color:#9fd7ef}
+  .fb b{color:#ffd98a}
+  .fb.deep{color:#ffd98a;animation:popIn .45s both}
+  .log{margin-top:18px;display:flex;flex-direction:column;gap:6px}
+  .logrow{
+    display:flex;justify-content:space-between;gap:10px;font-size:12px;
+    padding:8px 11px;border-radius:8px;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.07);animation:riseIn .35s both
+  }
+  .logrow .a{color:#cfe9f6;font-weight:600;text-transform:capitalize;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .logrow .d{font-family:var(--mono);color:#6fd0ff;flex:0 0 auto}
+  .logrow.deep{border-color:rgba(255,196,107,.35);background:rgba(255,196,107,.08)}
+  .logrow.deep .d{color:var(--gold)}
+  .clue{text-align:center;color:#6b9fb8;font-size:13.5px;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="../index.html">← Board</a>
+    <div class="chip">Game 3 of 6</div>
+  </div>
+
+  <p class="eyebrow" style="color:#5fb6dd">The Daily Dive</p>
+  <h1 class="title">Seven prompts.</h1>
+  <p class="clue">Obvious answers float. The ones only you would say sink you deeper.</p>
+
+  <div class="dive">
+    <div>
+      <div class="column" id="column">
+        <div class="sub" id="sub" style="top:8%">
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+            <ellipse cx="15" cy="17" rx="11" ry="6.4" fill="#7fe3ff"/>
+            <ellipse cx="15" cy="17" rx="11" ry="6.4" fill="none" stroke="#d9f6ff" stroke-width="1"/>
+            <circle cx="12" cy="17" r="2.4" fill="#06243c"/>
+            <path d="M13 11.2 h4 v-3 h-4 z" fill="#7fe3ff" stroke="#d9f6ff" stroke-width="1"/>
+            <path d="M26 17 l5 -3.6 v7.2 z" fill="#4fc4e8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="depthbox">
+        <div class="depthnum" id="depthnum">0m</div>
+        <div class="zonename" id="zonename">Surface</div>
+      </div>
+    </div>
+
+    <div class="card-q">
+      <div class="qnum" id="qnum">Prompt 1 / 7</div>
+      <div class="qtext" id="qtext"></div>
+      <input type="text" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off"
+             spellcheck="false" placeholder="type an answer…">
+      <p class="fb" id="fb"></p>
+      <div class="btn-row" style="margin-top:4px">
+        <button class="btn primary" id="go" style="flex:1">Dive</button>
+        <button class="btn ghost" id="skip" style="display:none">Give up on this one</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="log" id="log"></div>
+</div>
+
+<script src="../assets/js/progress.js"></script>
+<script>
+(function(){
+  if (!TQ.guard('krillion')) return;
+
+  /* depth 3 = an answer only Samara could give */
+  var PROMPTS = [
+    { q:'Name something Samara is flatly better at than me.',
+      a:[ {k:['fortnite','fortnight','fort nite'],d:3,m:'The deepest answer available. You have the clips. I have excuses.'},
+          {k:['everything','all of it','most things'],d:3,m:'Rude. Accurate. Straight to the bottom.'},
+          {k:['arguing','debating','debate','winning arguments'],d:2,m:'You have never once conceded. Not once.'},
+          {k:['school','grades','studying','sat','tests','academics'],d:2,m:'Obviously.'},
+          {k:['leading','leadership','leader','organizing'],d:2,m:'Certified.'} ] },
+
+    { q:'Name a word that has been used far too seriously between us.',
+      a:[ {k:['convoluted'],d:3,m:'CONVOLUTED. There it is. Instantly the trench.'},
+          {k:['big words','vocabulary','sat words'],d:1,m:'Warmer. One word in particular.'} ] },
+
+    { q:'Name a fictional man you would leave me for, no hesitation.',
+      a:[ {k:['james','beaufort','james beaufort'],d:3,m:'James. From Maxton Hall. I am right here.'},
+          {k:['maxton','maxton hall'],d:3,m:'Naming the whole show is somehow worse.'} ] },
+
+    { q:'Name a genre of music with no business going as hard as it does.',
+      a:[ {k:['mongolian phonk','mongolian'],d:3,m:'Mongolian phonk. Full trench. No notes.'},
+          {k:['phonk'],d:3,m:'Phonk. You know which kind. Mongolian.'},
+          {k:['throat singing'],d:2,m:'Adjacent, and honestly fair.'} ] },
+
+    { q:'Name something you have tried to make me do on camera.',
+      a:[ {k:['brazilian tiktok dance','brazilian dance','brazilian','tiktok dance','tik tok dance'],d:3,m:'The Brazilian TikTok dance. I will never recover.'},
+          {k:['dance','dancing','trend','tiktok','tik tok'],d:2,m:'Close. Be more specific. You know the one.'} ] },
+
+    { q:'Name the one category where I am objectively superior.',
+      a:[ {k:['biceps','bicep'],d:3,m:'Biceps. Finally. Settled forever, in writing.'},
+          {k:['arms','muscles','muscle','gym','lifting','strength','buff'],d:2,m:'Correct region. There is a specific word.'} ] },
+
+    { q:'Name what the two of us are, factually, the best in the world at.',
+      a:[ {k:['duo','best duo','being a duo','best duo in the world'],d:3,m:'Best duo in the world. Factual. Undisputed.'},
+          {k:['team','partners','us','chaos'],d:2,m:'Right idea. There is one word for it.'} ] }
+  ];
+
+  var EGG = ['middle finger','ijbu','the finger'];
+
+  var ZONES = [
+    { min:0,  name:'Surface' },
+    { min:5,  name:'Shallows' },
+    { min:9,  name:'Twilight' },
+    { min:13, name:'Midnight' },
+    { min:17, name:'Abyss' },
+    { min:20, name:'The Trench' }
+  ];
+
+  var i = 0, points = 0, tries = 0, busy = false;
+  var qnum = document.getElementById('qnum'),
+      qtext = document.getElementById('qtext'),
+      ans = document.getElementById('ans'),
+      fb = document.getElementById('fb'),
+      go = document.getElementById('go'),
+      skip = document.getElementById('skip'),
+      sub = document.getElementById('sub'),
+      log = document.getElementById('log'),
+      column = document.getElementById('column');
+
+  for (var z=1;z<6;z++){
+    var l = document.createElement('div');
+    l.className = 'zoneline';
+    l.style.top = (z*16.5) + '%';
+    column.appendChild(l);
+  }
+
+  function norm(s){
+    return (s||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  }
+  function match(input){
+    var n = norm(input);
+    if (!n) return null;
+    var p = PROMPTS[i], best = null;
+    p.a.forEach(function(opt){
+      opt.k.forEach(function(k){
+        if (n === k || n.indexOf(k) !== -1 || (k.length > 5 && k.indexOf(n) !== -1 && n.length > 4)){
+          if (!best || opt.d > best.d) best = opt;
+        }
+      });
+    });
+    return best;
+  }
+
+  function zoneName(p){
+    var nm = ZONES[0].name;
+    ZONES.forEach(function(z){ if (p >= z.min) nm = z.name; });
+    return nm;
+  }
+
+  function bubbles(n){
+    for (var b=0;b<n;b++){
+      (function(b){
+        setTimeout(function(){
+          var el = document.createElement('div');
+          var size = 3 + Math.random()*6;
+          el.className = 'bubble';
+          el.style.width = el.style.height = size + 'px';
+          el.style.left = (18 + Math.random()*64) + '%';
+          el.style.top = (parseFloat(sub.style.top) + 3) + '%';
+          el.style.animationDuration = (1.4 + Math.random()*1.4) + 's';
+          column.appendChild(el);
+          setTimeout(function(){ el.remove(); }, 3000);
+        }, b*110);
+      })(b);
+    }
+  }
+
+  function render(){
+    qnum.textContent = 'Prompt ' + (i+1) + ' / 7';
+    qtext.textContent = PROMPTS[i].q;
+    qtext.classList.remove('swap');
+    void qtext.offsetWidth;
+    qtext.classList.add('swap');
+    ans.value = '';
+    fb.textContent = '';
+    fb.classList.remove('deep');
+    tries = 0;
+    skip.style.display = 'none';
+    go.textContent = 'Dive';
+    ans.focus({ preventScroll:true });
+  }
+
+  function updateDepth(){
+    var pct = 8 + Math.min(points, 21) / 21 * 84;
+    sub.style.top = pct + '%';
+    document.getElementById('zonename').textContent = zoneName(points);
+    var target = Math.round(points * 254);
+    var el = document.getElementById('depthnum');
+    var from = parseInt(el.textContent, 10) || 0;
+    var t0 = performance.now();
+    (function tick(now){
+      var k = Math.min(1, (now - t0) / 800);
+      el.textContent = Math.round(from + (target - from) * k) + 'm';
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+    bubbles(5);
+  }
+
+  function logRow(text, d){
+    var r = document.createElement('div');
+    r.className = 'logrow' + (d >= 3 ? ' deep' : '');
+    r.innerHTML = '<span class="a">' + text + '</span><span class="d">' + (d*254) + 'm</span>';
+    log.appendChild(r);
+  }
+
+  function advance(answerText, d, msg){
+    busy = true;
+    points += d;
+    updateDepth();
+    logRow(answerText || '(let it go)', d);
+    fb.innerHTML = msg;
+    fb.classList.toggle('deep', d >= 3);
+    go.textContent = (i === PROMPTS.length - 1) ? 'Surface' : 'Next prompt →';
+    skip.style.display = 'none';
+    if (navigator.vibrate && d >= 3) { try{ navigator.vibrate([12,40,12]); }catch(e){} }
+
+    go.onclick = function(){
+      i++;
+      busy = false;
+      go.onclick = submit;
+      if (i >= PROMPTS.length) finish(); else render();
+    };
+  }
+
+  function submit(){
+    if (busy) return;
+    var raw = ans.value.trim();
+    if (!raw){ ans.focus(); return; }
+
+    if (EGG.indexOf(norm(raw)) !== -1){
+      TQ.toast('IJBU. +1 depth for sheer commitment.', 2600);
+      points += 1; updateDepth();
+      fb.innerHTML = '<b>Not the prompt.</b> Still accepting it. You know why.';
+      ans.value = '';
+      return;
+    }
+
+    var hit = match(raw);
+    if (hit){ advance(raw, hit.d, hit.m); return; }
+
+    tries++;
+    bubbles(3);
+    document.querySelector('.card-q').classList.add('shake');
+    setTimeout(function(){ document.querySelector('.card-q').classList.remove('shake'); }, 560);
+    if (tries === 1) fb.innerHTML = 'The current carries that one back up. Try again.';
+    else if (tries === 2) fb.innerHTML = 'Still floating. Think about what only <b>you</b> would say here.';
+    else { fb.innerHTML = 'Alright — you can let this one go if you want.'; skip.style.display = 'inline-flex'; }
+    ans.select();
+  }
+
+  skip.addEventListener('click', function(){
+    advance('(let it go)', 1, 'Fine. The ocean keeps that one. Onward.');
+  });
+
+  function finish(){
+    var zone = zoneName(points);
+    var line = points >= 20 ? 'You hit the trench. Every single answer was one only you could have given.'
+             : points >= 17 ? 'The abyss. Nobody else on earth gets that far on these prompts.'
+             : points >= 13 ? 'Midnight zone. Deep enough that it is unmistakably you down there.'
+             : 'You surfaced with ' + (points*254) + ' metres behind you.';
+    TQ.unlock('krillion', line);
+  }
+
+  go.onclick = submit;
+  ans.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); go.onclick(); } });
+
+  render();
+  updateDepth();
+})();
+</script>
+</body>
+</html>

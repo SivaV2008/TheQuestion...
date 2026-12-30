@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>First Word · The Question</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+  .board{display:grid;gap:7px;justify-content:center;margin:26px 0 20px}
+  .row{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .tile{
+    width:58px;height:58px;max-width:17vw;max-height:17vw;
+    display:grid;place-items:center;font-size:26px;font-weight:700;
+    border:2px solid var(--line);border-radius:8px;background:transparent;
+    text-transform:uppercase;transform-style:preserve-3d;transition:border-color .12s
+  }
+  .tile.filled{border-color:var(--line-strong);animation:tilePop .12s}
+  @keyframes tilePop{0%{transform:scale(1)}50%{transform:scale(1.09)}100%{transform:scale(1)}}
+  .tile.flip{animation:flipTile .58s ease forwards}
+  @keyframes flipTile{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+  .tile.g{background:var(--green);border-color:var(--green);color:#06210f}
+  .tile.y{background:var(--gold);border-color:var(--gold);color:#352100}
+  .tile.x{background:#2a3157;border-color:#2a3157;color:#8c94bb}
+  .tile.win{animation:bounceUp .6s ease}
+
+  .kb{display:flex;flex-direction:column;gap:7px;align-items:center;margin-top:8px}
+  .kbrow{display:flex;gap:5px;justify-content:center;width:100%}
+  .key{
+    flex:1;min-width:0;max-width:42px;height:50px;border-radius:7px;
+    background:rgba(255,255,255,.1);font-weight:700;font-size:14px;
+    display:grid;place-items:center;transition:.12s;user-select:none
+  }
+  .key.wide{max-width:66px;flex:1.5;font-size:11.5px;letter-spacing:.06em}
+  .key:active{transform:scale(.93)}
+  .key.g{background:var(--green);color:#06210f}
+  .key.y{background:var(--gold);color:#352100}
+  .key.x{background:#232a4d;color:#6b739b}
+  .hint{
+    text-align:center;font-size:13.5px;color:var(--gold);margin:4px 0 0;min-height:20px;
+    animation:riseIn .4s both
+  }
+  .clue{text-align:center;color:var(--muted);font-size:13.5px;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back" href="../index.html">← Board</a>
+    <div class="chip">Game 1 of 6</div>
+  </div>
+
+  <p class="eyebrow">First Word</p>
+  <h1 class="title">Five letters.</h1>
+  <p class="clue">Something I call you that nobody else gets to.</p>
+
+  <div class="board" id="board"></div>
+  <p class="hint" id="hint"></p>
+
+  <div class="kb" id="kb"></div>
+</div>
+
+<script src="../assets/js/progress.js"></script>
+<script>
+(function(){
+  if (!TQ.guard('wordle')) return;
+
+  var ANSWER = 'SAMMY', ROWS = 6, COLS = 5;
+  var row = 0, col = 0, over = false;
+  var grid = [];
+  var board = document.getElementById('board');
+  var hintEl = document.getElementById('hint');
+
+  for (var r = 0; r < ROWS; r++){
+    var rowEl = document.createElement('div');
+    rowEl.className = 'row';
+    var cells = [];
+    for (var c = 0; c < COLS; c++){
+      var t = document.createElement('div');
+      t.className = 'tile';
+      rowEl.appendChild(t);
+      cells.push(t);
+    }
+    board.appendChild(rowEl);
+    grid.push(cells);
+  }
+
+  var LAYOUT = ['QWERTYUIOP','ASDFGHJKL','↵ZXCVBNM⌫'];
+  var keyEls = {};
+  var kb = document.getElementById('kb');
+  LAYOUT.forEach(function(line){
+    var rowEl = document.createElement('div');
+    rowEl.className = 'kbrow';
+    line.split('').forEach(function(ch){
+      var k = document.createElement('div');
+      k.className = 'key' + (ch === '↵' || ch === '⌫' ? ' wide' : '');
+      k.textContent = ch === '↵' ? 'ENTER' : ch;
+      k.addEventListener('click', function(){
+        if (ch === '↵') submit(); else if (ch === '⌫') back(); else put(ch);
+      });
+      rowEl.appendChild(k);
+      if (ch !== '↵' && ch !== '⌫') keyEls[ch] = k;
+    });
+    kb.appendChild(rowEl);
+  });
+
+  function put(ch){
+    if (over || col >= COLS) return;
+    var t = grid[row][col];
+    t.textContent = ch;
+    t.classList.add('filled');
+    col++;
+  }
+  function back(){
+    if (over || col === 0) return;
+    col--;
+    grid[row][col].textContent = '';
+    grid[row][col].classList.remove('filled');
+  }
+
+  function score(guess){
+    var res = new Array(COLS).fill('x');
+    var pool = {};
+    for (var i=0;i<COLS;i++){
+      if (guess[i] === ANSWER[i]) res[i] = 'g';
+      else pool[ANSWER[i]] = (pool[ANSWER[i]]||0) + 1;
+    }
+    for (var j=0;j<COLS;j++){
+      if (res[j] === 'g') continue;
+      if (pool[guess[j]]){ res[j] = 'y'; pool[guess[j]]--; }
+    }
+    return res;
+  }
+
+  function submit(){
+    if (over) return;
+    if (col < COLS){
+      board.children[row].classList.add('shake');
+      setTimeout(function(){ board.children[row].classList.remove('shake'); }, 560);
+      TQ.toast('Needs all five letters');
+      return;
+    }
+    var guess = grid[row].map(function(t){ return t.textContent; }).join('');
+    var res = score(guess);
+    var rowRef = row, wasWin = (guess === ANSWER);
+
+    grid[rowRef].forEach(function(t, i){
+      setTimeout(function(){
+        t.classList.add('flip');
+        setTimeout(function(){
+          t.classList.add(res[i]);
+          var k = keyEls[guess[i]];
+          if (k){
+            var rank = { x:0, y:1, g:2 };
+            var cur = k.classList.contains('g') ? 'g' : k.classList.contains('y') ? 'y' : k.classList.contains('x') ? 'x' : null;
+            if (!cur || rank[res[i]] > rank[cur]){
+              k.classList.remove('g','y','x');
+              k.classList.add(res[i]);
+            }
+          }
+        }, 290);
+      }, i * 170);
+    });
+
+    var settle = COLS * 170 + 620;
+    row++; col = 0;
+
+    if (wasWin){
+      over = true;
+      setTimeout(function(){
+        grid[rowRef].forEach(function(t,i){
+          setTimeout(function(){ t.classList.add('win'); }, i*90);
+        });
+      }, settle);
+      setTimeout(function(){
+        TQ.unlock('wordle', 'That is the only name in the puzzle that matters. Five more games to go.');
+      }, settle + 900);
+      return;
+    }
+
+    if (row >= ROWS){
+      over = true;
+      setTimeout(function(){
+        hintEl.innerHTML = 'It was <b>SAMMY</b>. Obviously. Keep going anyway →';
+        TQ.unlock('wordle', 'Close enough. It was always going to be your name.');
+      }, settle);
+      return;
+    }
+
+    if (row === 2) setTimeout(function(){ hintEl.textContent = 'Hint: it starts with the same letter you do.'; }, settle);
+    if (row === 4) setTimeout(function(){ hintEl.textContent = 'Hint: it is literally what I call you.'; }, settle);
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Enter') { e.preventDefault(); submit(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); back(); }
+    else if (/^[a-zA-Z]$/.test(e.key)) put(e.key.toUpperCase());
+  });
+})();
+</script>
+</body>
+</html>
